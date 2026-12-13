@@ -1,0 +1,6 @@
+```
+CONTINUE (version 3, session 4)
+Project: Monthly QA report deck.
+Where things stand: Summary and actions slides; Full number check and PDF export.
+Next step: Done. Send the PDF to the department head.
+```

@@ -1,0 +1,6 @@
+```
+CONTINUE (version 1, session 2)
+Project: Expense splitter web page.
+Where things stand: Agreed the screens: trip, expenses, balances; Built the page skeleton with three tabs.
+Next step: Build the add-expense form and the expense list.
+```

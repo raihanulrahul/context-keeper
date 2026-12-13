@@ -1,0 +1,6 @@
+```
+CONTINUE (version 4, session 5)
+Project: Expense splitter web page.
+Where things stand: CSV export of expenses and balances; Mobile styling and dark mode.
+Next step: Final test on two phones and deploy.
+```

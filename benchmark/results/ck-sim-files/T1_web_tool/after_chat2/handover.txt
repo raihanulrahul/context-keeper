@@ -1,0 +1,6 @@
+```
+CONTINUE (version 2, session 3)
+Project: Expense splitter web page.
+Where things stand: Add-expense form with payer, amount, people; Expense list with edit and delete.
+Next step: Write the split logic and the balances tab.
+```

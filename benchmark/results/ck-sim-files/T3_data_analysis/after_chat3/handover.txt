@@ -1,0 +1,6 @@
+```
+CONTINUE (version 3, session 4)
+Project: Complaint data analysis.
+Where things stand: Trend chart by month; Top-10 causes table and Pareto chart.
+Next step: Write the one-page summary and export files.
+```

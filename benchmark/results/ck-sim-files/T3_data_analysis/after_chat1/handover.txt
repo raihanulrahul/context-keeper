@@ -1,0 +1,6 @@
+```
+CONTINUE (version 1, session 2)
+Project: Complaint data analysis.
+Where things stand: Loaded the sheet and profiled 14 columns; Found data quality issues.
+Next step: Write cleaning rules and build the monthly pivot.
+```

@@ -1,0 +1,6 @@
+```
+CONTINUE (version 2, session 3)
+Project: Complaint data analysis.
+Where things stand: Cleaning rules applied; Monthly pivot by model.
+Next step: Build the trend chart and the top-10 causes.
+```

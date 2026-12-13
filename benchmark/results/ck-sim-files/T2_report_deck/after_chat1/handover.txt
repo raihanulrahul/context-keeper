@@ -1,0 +1,6 @@
+```
+CONTINUE (version 1, session 2)
+Project: Monthly QA report deck.
+Where things stand: Agreed a 12-slide outline; Checked the workbook has all 6 test categories.
+Next step: Build chart slides 3 to 8 from the workbook.
+```

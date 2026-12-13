@@ -1,0 +1,6 @@
+```
+CONTINUE (version 3, session 4)
+Project: Expense splitter web page.
+Where things stand: Equal and custom-share split; Balances tab with minimal set of payments.
+Next step: Add CSV export and tidy the styling.
+```

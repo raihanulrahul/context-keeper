@@ -1,0 +1,33 @@
+# PROJECT_CONTEXT.md
+Version: 1 | Session: 2 | Saved: 2026-12-13
+Kept by the context-keeper skill. Start any new chat in this project; it picks up from here.
+
+## Project
+- What it is (one line): One-page web tool that splits shared trip expenses between friends
+- Who uses it: The owner and 4 friends, on phones
+- Done looks like: Add expenses, see who owes whom, export CSV, live on a free static host
+- Tools, data, how to run: Plain HTML/CSS/JS in one file, saved in the browser, no backend
+
+## Work files
+| File | Master copy lives in | In Files section? | Last changed |
+|---|---|---|---|
+| index.html | Owner's PC, tools/splitter folder | yes | session 2 |
+| sample-trip.csv | Owner's PC | no | - |
+
+## Rules
+- One task per chat.
+
+## Where things stand
+- Screens agreed; add-expense form and expense list work on phones.
+
+## Next steps
+1. Write the split logic and the balances tab
+2. CSV export and styling
+3. Test on two phones and deploy
+
+## Live decisions (older ones in PROJECT_HISTORY.md)
+- One HTML file, no backend: zero hosting cost, no login
+- Save data in the browser: works offline on phones
+
+## Project-specific notes
+(none)

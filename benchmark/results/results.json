@@ -1,0 +1,493 @@
+{
+ "assumptions": {
+  "token_proxy": "ceil(characters/4), same for both skills (tiktoken could not download its vocabulary here)",
+  "turns_per_chat": 10,
+  "user_msg_tok": 60,
+  "reply_tok": 450,
+  "project_files_in_context": "claude.ai sends every Files-section file with every message",
+  "pwf_on_claude_ai": "no hooks and no lasting disk, so its 3 files must live in the Files section to survive between chats"
+ },
+ "tasks": {
+  "T1_web_tool": {
+   "chats": 5,
+   "ck": [
+    {
+     "chat": 1,
+     "fixed_per_msg": 2598,
+     "files_tok": 0,
+     "ctx_tok": 293,
+     "hist_tok": 116,
+     "handover_tok": 61,
+     "milestone": true,
+     "write_tok": 409,
+     "total_input": 52860,
+     "skill_attr": 29310,
+     "output_extra": 590
+    },
+    {
+     "chat": 2,
+     "fixed_per_msg": 3007,
+     "files_tok": 409,
+     "ctx_tok": 302,
+     "hist_tok": 187,
+     "handover_tok": 58,
+     "milestone": true,
+     "write_tok": 489,
+     "total_input": 55687,
+     "skill_attr": 32137,
+     "output_extra": 667
+    },
+    {
+     "chat": 3,
+     "fixed_per_msg": 3087,
+     "files_tok": 489,
+     "ctx_tok": 311,
+     "hist_tok": 262,
+     "handover_tok": 55,
+     "milestone": true,
+     "write_tok": 573,
+     "total_input": 56538,
+     "skill_attr": 32988,
+     "output_extra": 748
+    },
+    {
+     "chat": 4,
+     "fixed_per_msg": 3171,
+     "files_tok": 573,
+     "ctx_tok": 320,
+     "hist_tok": 326,
+     "handover_tok": 53,
+     "milestone": true,
+     "write_tok": 646,
+     "total_input": 57419,
+     "skill_attr": 33869,
+     "output_extra": 819
+    },
+    {
+     "chat": 5,
+     "fixed_per_msg": 3244,
+     "files_tok": 646,
+     "ctx_tok": 330,
+     "hist_tok": 376,
+     "handover_tok": 56,
+     "milestone": true,
+     "write_tok": 706,
+     "total_input": 58192,
+     "skill_attr": 34642,
+     "output_extra": 882
+    }
+   ],
+   "pwf": [
+    {
+     "chat": 1,
+     "fixed_per_msg": 2209,
+     "files_tok": 0,
+     "plan_tok": 646,
+     "find_tok": 431,
+     "prog_tok": 377,
+     "write_tok": 1454,
+     "total_input": 61648,
+     "skill_attr": 38098,
+     "output_extra": 1774
+    },
+    {
+     "chat": 2,
+     "fixed_per_msg": 3663,
+     "files_tok": 1454,
+     "plan_tok": 690,
+     "find_tok": 490,
+     "prog_tok": 499,
+     "write_tok": 1679,
+     "total_input": 64569,
+     "skill_attr": 41019,
+     "output_extra": 1999
+    },
+    {
+     "chat": 3,
+     "fixed_per_msg": 3888,
+     "files_tok": 1679,
+     "plan_tok": 733,
+     "find_tok": 550,
+     "prog_tok": 619,
+     "write_tok": 1902,
+     "total_input": 67042,
+     "skill_attr": 43492,
+     "output_extra": 2222
+    },
+    {
+     "chat": 4,
+     "fixed_per_msg": 4111,
+     "files_tok": 1902,
+     "plan_tok": 769,
+     "find_tok": 601,
+     "prog_tok": 728,
+     "write_tok": 2098,
+     "total_input": 69468,
+     "skill_attr": 45918,
+     "output_extra": 2418
+    },
+    {
+     "chat": 5,
+     "fixed_per_msg": 4307,
+     "files_tok": 2098,
+     "plan_tok": 796,
+     "find_tok": 642,
+     "prog_tok": 808,
+     "write_tok": 2246,
+     "total_input": 71576,
+     "skill_attr": 48026,
+     "output_extra": 2566
+    }
+   ],
+   "pwf_lean": [
+    {
+     "chat": 1,
+     "fixed_per_msg": 2209,
+     "files_tok": 0,
+     "plan_tok": 362,
+     "find_tok": 210,
+     "prog_tok": 245,
+     "write_tok": 817,
+     "total_input": 61011,
+     "skill_attr": 37461,
+     "output_extra": 1137
+    },
+    {
+     "chat": 2,
+     "fixed_per_msg": 3026,
+     "files_tok": 817,
+     "plan_tok": 406,
+     "find_tok": 270,
+     "prog_tok": 367,
+     "write_tok": 1043,
+     "total_input": 57563,
+     "skill_attr": 34013,
+     "output_extra": 1363
+    },
+    {
+     "chat": 3,
+     "fixed_per_msg": 3252,
+     "files_tok": 1043,
+     "plan_tok": 449,
+     "find_tok": 329,
+     "prog_tok": 486,
+     "write_tok": 1264,
+     "total_input": 60044,
+     "skill_attr": 36494,
+     "output_extra": 1584
+    },
+    {
+     "chat": 4,
+     "fixed_per_msg": 3473,
+     "files_tok": 1264,
+     "plan_tok": 485,
+     "find_tok": 380,
+     "prog_tok": 596,
+     "write_tok": 1461,
+     "total_input": 62451,
+     "skill_attr": 38901,
+     "output_extra": 1781
+    },
+    {
+     "chat": 5,
+     "fixed_per_msg": 3670,
+     "files_tok": 1461,
+     "plan_tok": 512,
+     "find_tok": 421,
+     "prog_tok": 676,
+     "write_tok": 1609,
+     "total_input": 64569,
+     "skill_attr": 41019,
+     "output_extra": 1929
+    }
+   ],
+   "pwf_claude_code_inject_per_prompt_tok": 559
+  },
+  "T2_report_deck": {
+   "chats": 3,
+   "ck": [
+    {
+     "chat": 1,
+     "fixed_per_msg": 2598,
+     "files_tok": 0,
+     "ctx_tok": 304,
+     "hist_tok": 114,
+     "handover_tok": 56,
+     "milestone": true,
+     "write_tok": 418,
+     "total_input": 52864,
+     "skill_attr": 29314,
+     "output_extra": 594
+    },
+    {
+     "chat": 2,
+     "fixed_per_msg": 3016,
+     "files_tok": 418,
+     "ctx_tok": 310,
+     "hist_tok": 182,
+     "handover_tok": 54,
+     "milestone": true,
+     "write_tok": 492,
+     "total_input": 55726,
+     "skill_attr": 32176,
+     "output_extra": 666
+    },
+    {
+     "chat": 3,
+     "fixed_per_msg": 3090,
+     "files_tok": 492,
+     "ctx_tok": 327,
+     "hist_tok": 231,
+     "handover_tok": 53,
+     "milestone": true,
+     "write_tok": 558,
+     "total_input": 56511,
+     "skill_attr": 32961,
+     "output_extra": 731
+    }
+   ],
+   "pwf": [
+    {
+     "chat": 1,
+     "fixed_per_msg": 2209,
+     "files_tok": 0,
+     "plan_tok": 563,
+     "find_tok": 443,
+     "prog_tok": 372,
+     "write_tok": 1378,
+     "total_input": 61572,
+     "skill_attr": 38022,
+     "output_extra": 1698
+    },
+    {
+     "chat": 2,
+     "fixed_per_msg": 3587,
+     "files_tok": 1378,
+     "plan_tok": 605,
+     "find_tok": 512,
+     "prog_tok": 483,
+     "write_tok": 1600,
+     "total_input": 63730,
+     "skill_attr": 40180,
+     "output_extra": 1920
+    },
+    {
+     "chat": 3,
+     "fixed_per_msg": 3809,
+     "files_tok": 1600,
+     "plan_tok": 622,
+     "find_tok": 549,
+     "prog_tok": 562,
+     "write_tok": 1733,
+     "total_input": 66083,
+     "skill_attr": 42533,
+     "output_extra": 2053
+    }
+   ],
+   "pwf_lean": [
+    {
+     "chat": 1,
+     "fixed_per_msg": 2209,
+     "files_tok": 0,
+     "plan_tok": 279,
+     "find_tok": 222,
+     "prog_tok": 240,
+     "write_tok": 741,
+     "total_input": 60935,
+     "skill_attr": 37385,
+     "output_extra": 1061
+    },
+    {
+     "chat": 2,
+     "fixed_per_msg": 2950,
+     "files_tok": 741,
+     "plan_tok": 321,
+     "find_tok": 292,
+     "prog_tok": 350,
+     "write_tok": 963,
+     "total_input": 56723,
+     "skill_attr": 33173,
+     "output_extra": 1283
+    },
+    {
+     "chat": 3,
+     "fixed_per_msg": 3172,
+     "files_tok": 963,
+     "plan_tok": 338,
+     "find_tok": 329,
+     "prog_tok": 429,
+     "write_tok": 1096,
+     "total_input": 59076,
+     "skill_attr": 35526,
+     "output_extra": 1416
+    }
+   ],
+   "pwf_claude_code_inject_per_prompt_tok": 552
+  },
+  "T3_data_analysis": {
+   "chats": 4,
+   "ck": [
+    {
+     "chat": 1,
+     "fixed_per_msg": 2598,
+     "files_tok": 0,
+     "ctx_tok": 303,
+     "hist_tok": 117,
+     "handover_tok": 56,
+     "milestone": true,
+     "write_tok": 420,
+     "total_input": 52866,
+     "skill_attr": 29316,
+     "output_extra": 596
+    },
+    {
+     "chat": 2,
+     "fixed_per_msg": 3018,
+     "files_tok": 420,
+     "ctx_tok": 320,
+     "hist_tok": 210,
+     "handover_tok": 50,
+     "milestone": true,
+     "write_tok": 530,
+     "total_input": 55780,
+     "skill_attr": 32230,
+     "output_extra": 700
+    },
+    {
+     "chat": 3,
+     "fixed_per_msg": 3128,
+     "files_tok": 530,
+     "ctx_tok": 334,
+     "hist_tok": 259,
+     "handover_tok": 53,
+     "milestone": true,
+     "write_tok": 593,
+     "total_input": 56886,
+     "skill_attr": 33336,
+     "output_extra": 766
+    },
+    {
+     "chat": 4,
+     "fixed_per_msg": 3191,
+     "files_tok": 593,
+     "ctx_tok": 336,
+     "hist_tok": 280,
+     "handover_tok": 48,
+     "milestone": true,
+     "write_tok": 616,
+     "total_input": 57564,
+     "skill_attr": 34014,
+     "output_extra": 784
+    }
+   ],
+   "pwf": [
+    {
+     "chat": 1,
+     "fixed_per_msg": 2209,
+     "files_tok": 0,
+     "plan_tok": 596,
+     "find_tok": 466,
+     "prog_tok": 373,
+     "write_tok": 1435,
+     "total_input": 61629,
+     "skill_attr": 38079,
+     "output_extra": 1755
+    },
+    {
+     "chat": 2,
+     "fixed_per_msg": 3644,
+     "files_tok": 1435,
+     "plan_tok": 657,
+     "find_tok": 552,
+     "prog_tok": 470,
+     "write_tok": 1679,
+     "total_input": 64379,
+     "skill_attr": 40829,
+     "output_extra": 1999
+    },
+    {
+     "chat": 3,
+     "fixed_per_msg": 3888,
+     "files_tok": 1679,
+     "plan_tok": 681,
+     "find_tok": 602,
+     "prog_tok": 543,
+     "write_tok": 1826,
+     "total_input": 66966,
+     "skill_attr": 43416,
+     "output_extra": 2146
+    },
+    {
+     "chat": 4,
+     "fixed_per_msg": 4035,
+     "files_tok": 1826,
+     "plan_tok": 677,
+     "find_tok": 615,
+     "prog_tok": 620,
+     "write_tok": 1912,
+     "total_input": 68522,
+     "skill_attr": 44972,
+     "output_extra": 2232
+    }
+   ],
+   "pwf_lean": [
+    {
+     "chat": 1,
+     "fixed_per_msg": 2209,
+     "files_tok": 0,
+     "plan_tok": 311,
+     "find_tok": 245,
+     "prog_tok": 240,
+     "write_tok": 796,
+     "total_input": 60990,
+     "skill_attr": 37440,
+     "output_extra": 1116
+    },
+    {
+     "chat": 2,
+     "fixed_per_msg": 3005,
+     "files_tok": 796,
+     "plan_tok": 373,
+     "find_tok": 332,
+     "prog_tok": 338,
+     "write_tok": 1043,
+     "total_input": 57353,
+     "skill_attr": 33803,
+     "output_extra": 1363
+    },
+    {
+     "chat": 3,
+     "fixed_per_msg": 3252,
+     "files_tok": 1043,
+     "plan_tok": 397,
+     "find_tok": 381,
+     "prog_tok": 411,
+     "write_tok": 1189,
+     "total_input": 59969,
+     "skill_attr": 36419,
+     "output_extra": 1509
+    },
+    {
+     "chat": 4,
+     "fixed_per_msg": 3398,
+     "files_tok": 1189,
+     "plan_tok": 393,
+     "find_tok": 394,
+     "prog_tok": 487,
+     "write_tok": 1274,
+     "total_input": 61514,
+     "skill_attr": 37964,
+     "output_extra": 1594
+    }
+   ],
+   "pwf_claude_code_inject_per_prompt_tok": 480
+  }
+ },
+ "skill_text": {
+  "ck_body_tok": 2598,
+  "pwf_body_tok": 2209,
+  "ck_desc_tok": 55,
+  "pwf_desc_tok": 152,
+  "pwf_reference_md_tok": 5538
+ }
+}

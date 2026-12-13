@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use or write about context-keeper, please cite it as below."
+type: software
+title: "context-keeper: a Claude skill for working across short chats"
+abstract: >-
+  context-keeper is an Agent Skill for Claude that keeps a project's state in a
+  small notebook file and moves work through short chats with ready-to-paste
+  handover messages, to reduce token use on claude.ai.
+authors:
+  - given-names: "Md. Raihanul Islam"
+    family-names: "Rahul"
+    orcid: "https://orcid.org/0009-0006-6592-3991"
+    website: "https://raihanulrahul.com"
+version: "1.0.0"
+date-released: "2026-12-13"
+license: Apache-2.0
+repository-code: "https://github.com/raihanulrahul/context-keeper"
+url: "https://github.com/raihanulrahul/context-keeper"
+keywords:
+  - claude
+  - agent-skills
+  - claude-skill
+  - context-management
+  - token-efficiency
+  - llm

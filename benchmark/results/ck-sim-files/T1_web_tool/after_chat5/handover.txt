@@ -1,0 +1,6 @@
+```
+CONTINUE (version 5, session 6)
+Project: Expense splitter web page.
+Where things stand: Tested on Android and iPhone; Deployed to free static hosting.
+Next step: Done. Collect friends' feedback after the next trip.
+```

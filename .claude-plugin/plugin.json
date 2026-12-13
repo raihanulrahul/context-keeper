@@ -1,0 +1,13 @@
+{
+  "name": "context-keeper",
+  "version": "1.0.0",
+  "description": "Keeps a Claude project going across short chats with a small PROJECT_CONTEXT.md notebook and ready-to-paste handover messages.",
+  "author": {
+    "name": "Md. Raihanul Islam Rahul",
+    "url": "https://raihanulrahul.com"
+  },
+  "homepage": "https://github.com/raihanulrahul/context-keeper",
+  "repository": "https://github.com/raihanulrahul/context-keeper",
+  "license": "Apache-2.0",
+  "keywords": ["context", "handover", "token-saving", "projects", "beginners"]
+}

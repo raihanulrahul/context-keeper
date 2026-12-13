@@ -1,0 +1,6 @@
+```
+CONTINUE (version 2, session 3)
+Project: Monthly QA report deck.
+Where things stand: Chart slides 3 to 8; Defect table slide with top 5 causes.
+Next step: Write summary slides, review numbers and export PDF.
+```

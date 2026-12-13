@@ -1,0 +1,17 @@
+{
+  "name": "context-keeper",
+  "description": "context-keeper: work on a Claude project across short chats without losing your place.",
+  "owner": {
+    "name": "Md. Raihanul Islam Rahul",
+    "url": "https://raihanulrahul.com"
+  },
+  "plugins": [
+    {
+      "name": "context-keeper",
+      "source": "./",
+      "description": "Keeps a Claude project going across short chats with a small PROJECT_CONTEXT.md notebook and ready-to-paste handover messages.",
+      "category": "productivity",
+      "tags": ["context", "handover", "token-saving"]
+    }
+  ]
+}
