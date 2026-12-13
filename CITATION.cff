@@ -12,10 +12,15 @@ authors:
     orcid: "https://orcid.org/0009-0006-6592-3991"
     website: "https://raihanulrahul.com"
 version: "1.0.0"
+doi: "10.5281/zenodo.25150421"
 date-released: "2026-12-13"
 license: Apache-2.0
 repository-code: "https://github.com/raihanulrahul/context-keeper"
 url: "https://github.com/raihanulrahul/context-keeper"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25150421"
+    description: "Zenodo archive of v1.0.0"
 keywords:
   - claude
   - agent-skills

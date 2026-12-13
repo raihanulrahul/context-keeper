@@ -1,5 +1,7 @@
 # context-keeper
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25150421.svg)](https://doi.org/10.5281/zenodo.25150421)
+
 **Work on a Claude project in many short chats instead of one long one, without losing your place.**
 
 Every message you send re-sends the whole chat, so one long chat uses up your usage limit fast. context-keeper keeps a small notebook for your project (`PROJECT_CONTEXT.md`), tells you when a chat is getting too big, and hands you a ready-to-paste message that starts the next chat exactly where you left off.
@@ -96,6 +98,8 @@ Bug reports and ideas are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Citing
 
 If you use or write about context-keeper, please cite it. GitHub shows a "Cite this repository" button based on [CITATION.cff](CITATION.cff).
+
+> Rahul, M. R. I. (2026). *context-keeper: a Claude skill for working across short chats* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25150421
 
 ## Licence
 
