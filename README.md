@@ -15,7 +15,7 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 ## First time here?
 
 1. Upload the skill once (see Install below).
-2. Open a Claude Project, start a chat and say "use context-keeper". Answer a few quick buttons (your plan and a couple of choices); that's the only setup.
+2. Click **Projects** in the sidebar, open or create a project (**+ New Project**), start a chat and say "use context-keeper". Answer a few quick buttons (your plan and a couple of choices); that's the only setup.
 3. Work as usual. When Claude says it's time, open a new chat in the same project and type **continue** (or paste the handover message, if Claude gave you one).
 4. Optional: copy the chat name Claude suggests (`Bakery plan-2`) and rename the new chat with it.
 5. Too many size messages? Say "stop the size messages". Done with the skill? Say "stop using context-keeper".
@@ -82,13 +82,13 @@ The steps are the same in both.
 **3. Upload the ZIP.** Click **Plugins** in the sidebar, click **Add**, select **Upload plugin**, and choose the ZIP. It then appears under **Your plugins**.
 - Older layout: **Customize > Skills > + > + Create skill > Upload a skill**.
 
-**4. Start.** Open a project (or create one), start a chat and say "use context-keeper". Claude asks a few quick questions with buttons and creates your project notebook.
+**4. Start.** Click **Projects** in the sidebar, then **+ New Project** (or open one you have). Start a chat there and say "use context-keeper". Claude asks a few quick questions with buttons and creates your project notebook.
 
 **5. Next time.** In a new chat in that project, type **continue**.
 
 **Upgrading from 1.0.0:** upload the new ZIP the same way. If Claude says a skill with that name already exists, remove the old context-keeper first, then upload again.
 
-If a new chat ever doesn't pick up, you can add `Use the context-keeper skill in every chat.` to the project's **Instructions** box. It's optional.
+If a new chat ever doesn't pick up, open the project, click **Set project instructions**, paste `Use the context-keeper skill in every chat.` and click **Save instructions**. It's optional.
 
 ### Claude Code
 
