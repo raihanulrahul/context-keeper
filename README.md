@@ -69,17 +69,17 @@ The size estimates are rough (about 4 characters per token): Claude can't see re
 
 ## Install
 
-### claude.ai and the Claude desktop app
+### claude.ai (web) and the Claude desktop app
+
+The steps are the same in both.
 
 **1. Download the skill.** On the [latest release](https://github.com/raihanulrahul/context-keeper/releases/latest) page, download `context-keeper-v1.1.0.zip`. Don't unzip it.
 
-**2. Turn on file creation** (skills need it).
-- Free, Pro, Max or Ultra: open **Settings > Capabilities** and turn on **Code execution and file creation**. In the newer Settings layout it's called **Create and edit files**.
-- Team or Enterprise: an owner or admin opens **Organization settings > Plugins & skills**, goes to the **Policy** tab and turns on code execution and **Skills**.
+**2. Turn on file creation** (skills need it). Open **Settings > Capabilities** and turn on **Create and edit files**.
+Older layout: the switch is called **Code execution and file creation**. On Team or Enterprise, an owner or admin turns on code execution and **Skills** in **Organization settings > Plugins & skills > Policy**.
 
-**3. Upload the ZIP.** Your sidebar shows one of these:
-- **Plugins** in the sidebar (or [claude.ai/plugins](https://claude.ai/plugins)): click **Add**, select **Upload plugin**, and choose the ZIP. It then appears under **Your plugins**.
-- **Customize** in the sidebar: go to **Customize > Skills**, click **+**, click **+ Create skill**, select **Upload a skill**, and choose the ZIP.
+**3. Upload the ZIP.** Click **Plugins** in the sidebar, click **Add**, select **Upload plugin**, and choose the ZIP. It then appears under **Your plugins**.
+Older layout: **Customize > Skills > + > + Create skill > Upload a skill**.
 
 **4. Start.** Open a project (or create one), start a chat and say "use context-keeper". Claude asks a few quick questions with buttons and creates your project notebook.
 
