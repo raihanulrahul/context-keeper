@@ -71,15 +71,23 @@ The size estimates are rough (about 4 characters per token): Claude can't see re
 
 ### claude.ai and the Claude desktop app
 
-1. Download `context-keeper-v1.1.0.zip` from the [latest release](https://github.com/raihanulrahul/context-keeper/releases/latest). Don't unzip it.
-2. Make sure code execution is turned on in your settings (skills need it).
-3. Go to **Customize > Skills** ([claude.ai/customize/skills](https://claude.ai/customize/skills)), add the skill by uploading the ZIP, and turn it on.
-4. Open (or create) a project, start a chat and say "use context-keeper" (or type `/context-keeper`). Claude asks a few quick questions with buttons and creates your project notebook.
-5. From then on, any new chat in that project picks up by itself when you type **continue**.
+**1. Download the skill.** On the [latest release](https://github.com/raihanulrahul/context-keeper/releases/latest) page, download `context-keeper-v1.1.0.zip`. Don't unzip it.
+
+**2. Turn on file creation** (skills need it).
+- Free, Pro, Max or Ultra: open **Settings > Capabilities** and turn on **Code execution and file creation**. In the newer Settings layout it's called **Create and edit files**.
+- Team or Enterprise: an owner or admin opens **Organization settings > Plugins & skills**, goes to the **Policy** tab and turns on code execution and **Skills**.
+
+**3. Upload the ZIP.** Your sidebar shows one of these:
+- **Plugins** in the sidebar (or [claude.ai/plugins](https://claude.ai/plugins)): click **Add**, select **Upload plugin**, and choose the ZIP. It then appears under **Your plugins**.
+- **Customize** in the sidebar: go to **Customize > Skills**, click **+**, click **+ Create skill**, select **Upload a skill**, and choose the ZIP.
+
+**4. Start.** Open a project (or create one), start a chat and say "use context-keeper". Claude asks a few quick questions with buttons and creates your project notebook.
+
+**5. Next time.** In a new chat in that project, type **continue**.
+
+**Upgrading from 1.0.0:** upload the new ZIP the same way. If Claude says a skill with that name already exists, remove the old context-keeper first, then upload again.
 
 If a new chat ever doesn't pick up, you can add `Use the context-keeper skill in every chat.` to the project's **Instructions** box. It's optional.
-
-On Team and Enterprise plans, an admin can share the skill with the whole organization from the same page.
 
 ### Claude Code
 
