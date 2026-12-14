@@ -79,7 +79,7 @@ The steps are the same in both.
 - Older layout: the switch is called **Code execution and file creation**.
 - Team or Enterprise: an owner or admin turns on code execution and **Skills** in **Organization settings > Plugins & skills > Policy**.
 
-**3. Upload the ZIP.** Click **Plugins** in the sidebar, click **Add**, select **Upload plugin**, and choose the ZIP. It then appears under **Your plugins**.
+**3. Upload the ZIP.** Click **Plugins** in the sidebar, click **Find and add more plugins**, click **Add**, select **Upload plugin**, and choose the ZIP.
 - Older layout: **Customize > Skills > + > + Create skill > Upload a skill**.
 
 **4. Start.** Click **Projects** in the sidebar, then **+ New Project** (or open one you have). Start a chat there and say "use context-keeper". Claude asks a few quick questions with buttons and creates your project notebook.
