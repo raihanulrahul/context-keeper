@@ -76,10 +76,11 @@ The steps are the same in both.
 **1. Download the skill.** On the [latest release](https://github.com/raihanulrahul/context-keeper/releases/latest) page, download `context-keeper-v1.1.0.zip`. Don't unzip it.
 
 **2. Turn on file creation** (skills need it). Open **Settings > Capabilities** and turn on **Create and edit files**.
-Older layout: the switch is called **Code execution and file creation**. On Team or Enterprise, an owner or admin turns on code execution and **Skills** in **Organization settings > Plugins & skills > Policy**.
+- Older layout: the switch is called **Code execution and file creation**.
+- Team or Enterprise: an owner or admin turns on code execution and **Skills** in **Organization settings > Plugins & skills > Policy**.
 
 **3. Upload the ZIP.** Click **Plugins** in the sidebar, click **Add**, select **Upload plugin**, and choose the ZIP. It then appears under **Your plugins**.
-Older layout: **Customize > Skills > + > + Create skill > Upload a skill**.
+- Older layout: **Customize > Skills > + > + Create skill > Upload a skill**.
 
 **4. Start.** Open a project (or create one), start a chat and say "use context-keeper". Claude asks a few quick questions with buttons and creates your project notebook.
 
