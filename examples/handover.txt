@@ -1,8 +1,8 @@
-CONTINUE (version 1, session 3)
-Where things stand: add-expense form and expense list done and tested on a phone.
-Next step: write the split logic and the balances tab.
-Decisions since last save:
+CONTINUE (version 2, session 4)
+Where things stand: split logic and balances tab done and tested on a phone.
+Next step: CSV export, then styling.
+Decisions since the file was saved:
 - Store amounts as whole cents (avoids rounding errors).
 - iPhone needs ISO dates with a T separator.
-Work files changed since last save:
-- index.html (final copy given in session 2; replace the one in the Files section)
+Work files changed since the file was saved:
+- index.html (final copy given in session 3; replace the one in the Files section)

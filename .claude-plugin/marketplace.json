@@ -9,7 +9,7 @@
     {
       "name": "context-keeper",
       "source": "./",
-      "description": "Keeps a Claude project going across short chats with a small PROJECT_CONTEXT.md notebook and ready-to-paste handover messages.",
+      "description": "Keeps a Claude project going across short chats with one small PROJECT_CONTEXT.md notebook, plan-aware handovers and pick-up on continue.",
       "category": "productivity",
       "tags": ["context", "handover", "token-saving"]
     }

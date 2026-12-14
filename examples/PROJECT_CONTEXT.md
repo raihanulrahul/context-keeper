@@ -1,6 +1,7 @@
 # PROJECT_CONTEXT.md
-Version: 1 | Session: 2 | Saved: 2026-12-13
-Kept by the context-keeper skill. Start any new chat in this project; it picks up from here.
+Version: 2 | Session: 3 | Saved: 2026-12-14
+Settings: Plan Free | Master copy PROJECT_CONTEXT.md in this Project | History key decisions only
+Kept by the context-keeper skill. In a new chat in this project, type continue.
 
 ## Project
 - What it is (one line): One-page web tool that splits shared trip expenses between friends
@@ -25,9 +26,6 @@ Kept by the context-keeper skill. Start any new chat in this project; it picks u
 2. CSV export and styling
 3. Test on two phones and deploy
 
-## Live decisions (older ones in PROJECT_HISTORY.md)
-- One HTML file, no backend: zero hosting cost, no login
+## Key decisions (latest first)
 - Save data in the browser: works offline on phones
-
-## Project-specific notes
-(none)
+- One HTML file, no backend: zero hosting cost, no login
