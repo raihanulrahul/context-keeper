@@ -74,7 +74,7 @@ The size estimates are rough (about 4 characters per token): Claude can't see re
 1. Download `context-keeper-v1.1.0.zip` from the [latest release](https://github.com/raihanulrahul/context-keeper/releases/latest). Don't unzip it.
 2. Make sure code execution is turned on in your settings (skills need it).
 3. Go to **Customize > Skills** ([claude.ai/customize/skills](https://claude.ai/customize/skills)), add the skill by uploading the ZIP, and turn it on.
-4. Open (or create) a project, start a chat and say "use context-keeper" (or type `/context-keeper`). Claude asks up to three quick questions with buttons and creates your project notebook.
+4. Open (or create) a project, start a chat and say "use context-keeper" (or type `/context-keeper`). Claude asks a few quick questions with buttons and creates your project notebook.
 5. From then on, any new chat in that project picks up by itself when you type **continue**.
 
 If a new chat ever doesn't pick up, you can add `Use the context-keeper skill in every chat.` to the project's **Instructions** box. It's optional.
