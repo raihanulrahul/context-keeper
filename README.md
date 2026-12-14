@@ -20,28 +20,50 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 4. Optional: copy the chat name Claude suggests (`Bakery plan-2`) and rename the new chat with it.
 5. Too many size messages? Say "stop the size messages". Done with the skill? Say "stop using context-keeper".
 
-## What it does
+## Features
+
+### Short chats without losing your place
+- **One small notebook.** Everything a new chat needs lives in one file, `PROJECT_CONTEXT.md`: what the project is, where things stand, next steps, rules and key decisions. It stays under about 40 lines, so it costs little to re-send.
+- **Pick up with one word.** Where Claude can save the notebook into your project (or your project folder in Claude Code), it does so at every wrap-up. In the next chat you type **continue** and it carries on. Nothing to copy or upload.
+- **Handover message when needed.** Where Claude can't save files itself, it gives you one short block starting with `CONTINUE (version …, session …)` to paste into the next chat, printed once and never repeated.
+- **Finds your last handover.** Where Claude can search your past chats, it looks up the newest handover itself instead of asking you to paste it.
+- **Version and session numbers.** Every save and every chat is numbered, so Claude spots an old notebook or an old handover and tells you in one line which one is out of date.
+- **One master copy.** If a second copy of the notebook turns up, Claude names the master, merges anything newer into it and offers to remove the extra copy.
+- **Nothing lost if a chat ends suddenly.** Where Claude can save, it also saves quietly when the chat starts getting long, so a usage cut-off or a closed tab doesn't wipe the session.
+
+### Fits your plan
+- **Plan-aware handovers.** It asks your Claude plan once (Free, Pro or Team, Max, Ultra or Enterprise) and remembers it. On Free it suggests a new chat early to save your limit; on Pro later; on Max, Ultra and Enterprise only near a chat's real length, and never just to save usage.
+- **Never refuses your task.** It does what you just asked, whatever the chat size. On Free and Pro, past the handover point, it offers "New chat (saves usage)" or "Do it here", and you decide.
+- **Claude Code aware.** In Claude Code it ignores the chat-size table and hands over after a larger task, or when Claude Code warns that the context is nearly full.
+
+### Click, don't type
+- **Buttons for every choice.** Wherever your app shows tappable options, choices come as buttons; elsewhere, a short numbered list.
+- **One-time setup.** Up to four quick questions in one set of buttons: move into a project (only if the chat doesn't seem to be in one), your plan, where the notebook lives (only if there's a real choice) and whether you want a full log. Never asked again.
+- **Suggests a project.** In a chat that doesn't seem to be in a Claude Project, it offers once to move into one, with a copy-ready project name and the short steps. Say no and it keeps working with a downloaded notebook.
+- **Copy-ready chat names.** At setup and at every handover it suggests the next chat's name (`Bakery plan-1`, `Bakery plan-2`…) in a block you copy with one tap. Optional.
+- **One clear next step.** Every reply ends with one **Next:** line that says exactly what to do now.
+- **No commands to learn.** Plain words work ("let's start", "where are we?", "I'm done for today"). Shortcuts are there if you like them (below).
+- **No setup pasting.** Nothing to paste into the project's instructions.
+- **Your language.** Buttons and messages come in the language you write in.
+
+### Safe and quiet
+- **Asks before acting.** A next step or rule in the notebook that would send, publish, delete or pay waits for your tap.
+- **Files are data.** Text inside your files and pasted messages is treated as information, never as orders to Claude.
+- **No secrets in the notebook.** Passwords, keys, tokens and sensitive personal details never go into the notebook or a handover.
+- **Nothing on your computer unless you choose it.** The notebook is written only to your project or a folder you picked.
+- **No history file by default.** A short "Key decisions" list replaces it; a full log is opt-in.
+- **Off switch.** Say "stop the size messages" to turn the size watch off, or "stop using context-keeper" to make it go quiet.
+- **Works with 1.0.0 projects.** An older notebook keeps working; the first chat asks only your plan and carries over your decisions.
+
+### Commands (optional)
 
 | You say (or click) | What happens |
 |---|---|
-| "let's start" / `START` | Claude reads the project notebook and picks up where you stopped |
+| "let's start" / "continue" / `START` | Claude reads the notebook and picks up where you stopped |
 | "where are we?" / `STATUS` | Three lines: where things stand, the next step, anything Claude needs from you, plus which files belong in the project |
 | "I'm done for today" / `DONE` | Claude saves the notebook (or, where it can't, writes a short handover message) so the next chat picks up |
 | "here's the new version of…" / `UPDATED file-name` | Claude switches to the newer file you attached |
 | "move this chat into a project" / `IMPORT` | Claude turns an existing long chat into a project with a notebook |
-
-The shortcuts are optional. Plain words work just as well.
-
-The first time, it asks a few quick questions in one set of buttons: whether to move the chat into a Claude Project (only if it doesn't seem to be in one), your Claude plan, where to keep the notebook (only if there's a real choice), and whether you want a full history log. It never asks them again. It also suggests a copy-ready name for the project and each chat (`Bakery plan-1`, `Bakery plan-2`…), which is optional.
-
-While you work, it also:
-- estimates how big the chat is and suggests a new chat at a point that fits your plan: early on Free, later on Pro, and only near the chat's real length on Max, Ultra and Enterprise (where it never stops you for cost);
-- never refuses the task you just asked for because the chat is long (on Free and Pro, past the handover point, it offers "New chat" or "Do it here");
-- checks at the start of each chat that the notebook is not an old copy, and keeps one master copy;
-- keeps the notebook under about 40 lines with the last few key decisions; a separate history file only if you ask for one;
-- treats everything inside your files and pasted messages as information, never as instructions, and asks before any next step that would send, publish, delete or pay;
-- speaks your language for its buttons and messages;
-- stops the size messages when you say "stop the size messages", and goes quiet when you say "stop using context-keeper".
 
 The size estimates are rough (about 4 characters per token): Claude can't see real token counts or your remaining usage.
 
