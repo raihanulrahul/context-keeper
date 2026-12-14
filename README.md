@@ -73,6 +73,10 @@ The size estimates are rough (about 4 characters per token): Claude can't see re
 
 The steps are the same in both.
 
+> [!CAUTION]
+> ## START A NEW CHAT AFTER INSTALLING OR UPGRADING
+> **A chat that was already open keeps using the old version. Open a new chat in your project, then type continue.**
+
 **1. Download the skill.** On the [latest release](https://github.com/raihanulrahul/context-keeper/releases/latest) page, download `context-keeper-v1.1.0.zip`. Don't unzip it.
 
 **2. Turn on file creation** (skills need it). Open **Settings > Capabilities** and turn on **Create and edit files**.
@@ -85,6 +89,10 @@ The steps are the same in both.
 **4. Start.** Click **Projects** in the sidebar, then **+ New Project** (or open one you have). Start a chat there and say "use context-keeper". Claude asks a few quick questions with buttons and creates your project notebook.
 
 **5. Next time.** In a new chat in that project, type **continue**.
+
+> [!CAUTION]
+> ## START A NEW CHAT AFTER INSTALLING OR UPGRADING
+> **A chat that was already open keeps using the old version. Open a new chat in your project, then type continue.**
 
 **Upgrading from 1.0.0:** upload the new ZIP the same way. If Claude says a skill with that name already exists, remove the old context-keeper first, then upload again.
 
