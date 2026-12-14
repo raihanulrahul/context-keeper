@@ -54,7 +54,7 @@ Off switch: "stop the size messages" sets Size watch off (no heads-ups or size-b
 
 ## SETUP (once per project)
 
-1. One line: I keep this project's notes so you can work in short chats; you never need commands; every reply ends with Next:.
+1. One line: I keep this project's notes so you can work in short chats; you never need commands; in a new chat in this project, just type continue to pick up; every reply ends with Next:.
 2. Ask everything in one call, as buttons, skipping any question that is already clear:
    - **Project (plain chats only):** skip in Claude Code, in a folder the user picked, or when the user says this chat is in a project. Otherwise, if you see no project files, project instructions or project folder, say: "This chat doesn't seem to be in a project yet. Add it to one to get the most from context-keeper. Already in one? Ignore this." with buttons "Move it to a project (recommended)" / "I'm already in one" / "Stay here". You can't see this for certain, so never insist, and ask it once per chat.
    - **Plan:** "Free" / "Pro or Team" / "Max" / "Ultra or Enterprise". If the user isn't sure or doesn't answer, use Pro or Team.

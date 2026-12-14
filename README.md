@@ -12,6 +12,14 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 - Works on claude.ai (free and paid plans), the Claude desktop app and Claude Code.
 - Licensed under Apache 2.0.
 
+## First time here?
+
+1. Upload the skill once (see Install below).
+2. Open a Claude Project, start a chat and say "use context-keeper". Tap your plan; that's the only setup.
+3. Work as usual. When Claude says it's time, open a new chat in the same project and type **continue** (or paste the handover message, if Claude gave you one).
+4. Optional: copy the chat name Claude suggests (`Bakery plan-2`) and rename the new chat with it.
+5. Too many size messages? Say "stop the size messages". Done with the skill? Say "stop using context-keeper".
+
 ## What it does
 
 | You say (or click) | What happens |
