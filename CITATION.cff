@@ -11,7 +11,7 @@ authors:
     family-names: "Rahul"
     orcid: "https://orcid.org/0009-0006-6592-3991"
     website: "https://raihanulrahul.com"
-version: "1.1.0"
+version: "1.1.1"
 doi: "10.5281/zenodo.25150420"
 date-released: "2026-12-14"
 license: Apache-2.0

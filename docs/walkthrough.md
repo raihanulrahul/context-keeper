@@ -12,7 +12,7 @@ The project is new and its Files section is empty.
 > *[buttons]* Which Claude plan are you on? **Free** · **Pro or Team** · **Max** · **Ultra or Enterprise**
 > *[buttons]* How much history should I keep? **Key decisions only (recommended)** · **Also keep a full log**
 >
-> Next: Tap your answers above.
+> Next: Tap your answers below.
 
 You tap **Free** and **Key decisions only**. Claude fills in the notebook from what you've said, gives you `PROJECT_CONTEXT.md` to download, and says:
 

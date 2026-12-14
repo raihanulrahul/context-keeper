@@ -4,6 +4,17 @@ All notable changes to context-keeper are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - unreleased
+
+### Fixed
+- A notebook made or last saved by an older version (no `Settings:` line) now always gets the plan question as buttons in the first reply, even when the chat starts with a pasted handover message or only a task. Before, this step lived only in a side file and could be skipped.
+- The `Settings:` line is now added at the next save and every saved copy has one. Before, such a notebook could be saved again without it.
+- Every choice and yes/no question now uses the app's button tool, including questions about the user's own work. Claude loads the tool first when the app lists it only by name.
+- Past the hand-over point, only the size-watch buttons show; never two sets for one question. "New chat" and "Do it here" now both lead to a clear next step.
+- The Next: line comes just before the buttons, so the buttons stay the last thing in the reply.
+- The session number stays the same for the whole chat, even after a mid-chat save.
+- A size-based handover never happens in a chat's very first reply.
+
 ## [1.1.0] - 2026-12-14
 
 Fixes from the first real projects after the 1.0.0 release.

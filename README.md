@@ -77,7 +77,7 @@ The steps are the same in both.
 > ## START A NEW CHAT AFTER INSTALLING OR UPGRADING
 > **A chat that was already open keeps using the old version. Open a new chat in your project, then type continue.**
 
-**1. Download the skill.** On the [latest release](https://github.com/raihanulrahul/context-keeper/releases/latest) page, download `context-keeper-v1.1.0.zip`. Don't unzip it.
+**1. Download the skill.** On the [latest release](https://github.com/raihanulrahul/context-keeper/releases/latest) page, download `context-keeper-v1.1.1.zip`. Don't unzip it.
 
 **2. Turn on file creation** (skills need it). Open **Settings > Capabilities** and turn on **Create and edit files**.
 - Older layout: the switch is called **Code execution and file creation**.
@@ -94,7 +94,7 @@ The steps are the same in both.
 > ## START A NEW CHAT AFTER INSTALLING OR UPGRADING
 > **A chat that was already open keeps using the old version. Open a new chat in your project, then type continue.**
 
-**Upgrading from 1.0.0:** upload the new ZIP the same way. If Claude says a skill with that name already exists, remove the old context-keeper first, then upload again.
+**Upgrading from an older version:** under **Plugins > Your plugins**, remove the old context-keeper, then upload the new ZIP the same way.
 
 If a new chat ever doesn't pick up, open the project, click **Set project instructions**, paste `Use the context-keeper skill in every chat.` and click **Save instructions**. It's optional.
 
@@ -131,7 +131,7 @@ Installed this way, it also works in the desktop app's **Code** tab, because bot
 
 **Way 3: copy the folder by hand.**
 
-1. Unzip `context-keeper-v1.1.0.zip` (right-click it and choose **Extract All** on Windows, or double-click it on a Mac). You get a folder called `context-keeper` with `SKILL.md` inside it.
+1. Unzip `context-keeper-v1.1.1.zip` (right-click it and choose **Extract All** on Windows, or double-click it on a Mac). You get a folder called `context-keeper` with `SKILL.md` inside it.
 2. Open the place where Claude Code looks for your skills. The folder's name starts with a dot, so it's hidden; this one line makes it if it's missing and opens it for you:
    - **Windows:** open **PowerShell** (as in Way 2), then copy this line, paste it, and press **Enter**. A File Explorer window opens.
      ```
@@ -164,7 +164,7 @@ Example files: [examples/PROJECT_CONTEXT.md](examples/PROJECT_CONTEXT.md) and [e
 
 I compared context-keeper with [Planning with Files](https://github.com/OthmanAdi/planning-with-files), a popular and well-made skill for coding agents, in a simulated test of 12 claude.ai project chats over three tasks. In that setting context-keeper used about 23% fewer skill-related tokens and needed no steps for the user to remember. Planning with Files is the stronger choice in Claude Code, Cursor and similar tools, where its hooks run and it needs no user actions at all.
 
-The method, the full numbers and the limits of the test are in [docs/benchmark.md](docs/benchmark.md). It is a simulation, not a measurement of real chats, and it was run on the build just before version 1.0.0. Version 1.1.0 has not been re-benchmarked.
+The method, the full numbers and the limits of the test are in [docs/benchmark.md](docs/benchmark.md). It is a simulation, not a measurement of real chats, and it was run on the build just before version 1.0.0. Version 1.1.x has not been re-benchmarked.
 
 ## Files in this repository
 

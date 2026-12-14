@@ -10,12 +10,12 @@ You may find copies in the Project and a folder, or under a subfolder such as cl
 3. Offer buttons: "Remove the extra copy" / "Not now". If you can't delete files, skip the buttons and name the exact copy for the user to delete.
 4. Never update two copies.
 
-## File made by version 1.0 (no Settings line)
+## File made or last saved by an older version (no Settings line)
 
-1. Set Master copy to where you found it, History to key decisions only, Size watch on, and Name from "What it is". Ask only the plan, as buttons at the end of this reply. Write the Settings line, in the format shown in references/template.md, at the next save.
+1. SKILL.md START step 2 covers the plan question and the Settings line: ask only the plan, as buttons, in the first reply, and never save the file without the Settings line.
 2. Treat "Live decisions" as Key decisions and keep any "Project-specific notes" section.
 3. Read PROJECT_HISTORY.md only if it is attached or in the Files section. If it's in the Files section, carry still-open decisions and known issues into Where things stand and save now (a milestone). If you saved it yourself, ask the user to remove PROJECT_HISTORY.md from the Files section; if you gave a file to upload, "replace PROJECT_CONTEXT.md, then delete PROJECT_HISTORY.md" is one Next: step.
-4. Version 1.0 counted Session as the chat that wrote the file; from now on it is the chat that picks it up.
+4. Older versions counted Session as the chat that wrote the file; from now on it is the chat that picks it up (START step 2 gives this chat's number).
 
 ## IMPORT (moving an existing chat into a project)
 

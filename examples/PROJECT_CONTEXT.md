@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT.md
 Version: 2 | Session: 3 | Saved: 2026-12-14
-Settings: Plan Free | Master copy PROJECT_CONTEXT.md in this Project | History key decisions only
+Settings: Name Trip splitter | Plan Free | Master copy PROJECT_CONTEXT.md in this Project | History key decisions only | Size watch on
 Kept by the context-keeper skill. In a new chat in this project, type continue.
 
 ## Project
