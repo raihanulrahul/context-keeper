@@ -14,10 +14,20 @@ Fixes from the first real projects after the 1.0.0 release.
 - Pick-up on "continue": where Claude can save the notebook into the Project or project folder, it does so at every wrap-up and the next chat needs no pasted message.
 - One master copy rule, including copies under a subfolder such as `claude/`; a newer extra copy is merged before Claude offers to remove it.
 - Questions when a new chat can't see the notebook, instead of starting a fresh one.
-- In a chat that doesn't seem to be in a Claude Project, a one-time offer to move into one, with the short steps. Saying no keeps working with a downloaded notebook and handover messages.
+- In a chat that doesn't seem to be in a Claude Project, a one-time offer to move into one ("Move it to a project" / "I'm already in one" / "Stay here"), asked with the setup questions. Staying keeps working with a downloaded notebook and handover messages.
+- Copy-ready names: a project name, and an optional name for each chat (`<Name>-1`, `-2`…) at setup and at every handover.
+- Buttons and messages in the user's language.
+- Off switch: "stop the size messages" turns the size watch off; "stop using context-keeper" goes quiet.
+- Where Claude can search past chats, it finds the latest handover itself.
+- Where Claude can save the notebook, it also saves quietly at the heads-up point, so a chat that ends suddenly loses nothing.
+- Loads on "continue" in Claude Code and on phrases like "my chat is too long" or "I keep hitting my limit".
 
 ### Changed
 - Choices must use the app's button tool when it has one (numbered list only as a fallback).
+- Rare cases (duplicate notebooks, 1.0.0 upgrade, IMPORT, full log) and the template moved to `references/`, read only when needed.
+- A next step or rule that would send, publish, delete or pay needs the user's tap first.
+- In Claude Code the size table is ignored; it hands over after a larger task or when the app warns about context.
+- Free no longer stops working at about 30,000 tokens; it offers a new chat instead.
 - Claude never refuses or postpones the task just asked for because the chat is long; on Free and Pro, past the handover point, it offers "New chat (saves usage)" or "Do it here".
 - No `PROJECT_HISTORY.md` by default. The notebook keeps a short "Key decisions" list; a full log is opt-in.
 - Nothing is written to the user's computer unless they chose a folder there.

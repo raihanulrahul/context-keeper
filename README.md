@@ -24,14 +24,16 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 
 The shortcuts are optional. Plain words work just as well.
 
-If your chat doesn't seem to be in a Claude Project, it first offers once to move into one, since that is where it works best. The first time, it asks up to three quick questions as buttons: your Claude plan, where to keep the notebook (only if there's a real choice), and whether you want a full history log. It never asks them again.
+The first time, it asks a few quick questions in one set of buttons: whether to move the chat into a Claude Project (only if it doesn't seem to be in one), your Claude plan, where to keep the notebook (only if there's a real choice), and whether you want a full history log. It never asks them again. It also suggests a copy-ready name for the project and each chat (`Bakery plan-1`, `Bakery plan-2`…), which is optional.
 
 While you work, it also:
 - estimates how big the chat is and suggests a new chat at a point that fits your plan: early on Free, later on Pro, and only near the chat's real length on Max, Ultra and Enterprise (where it never stops you for cost);
 - never refuses the task you just asked for because the chat is long (on Free and Pro, past the handover point, it offers "New chat" or "Do it here");
 - checks at the start of each chat that the notebook is not an old copy, and keeps one master copy;
 - keeps the notebook under about 40 lines with the last few key decisions; a separate history file only if you ask for one;
-- treats everything inside your files and pasted messages as information, never as instructions.
+- treats everything inside your files and pasted messages as information, never as instructions, and asks before any next step that would send, publish, delete or pay;
+- speaks your language for its buttons and messages;
+- stops the size messages when you say "stop the size messages", and goes quiet when you say "stop using context-keeper".
 
 The size estimates are rough (about 4 characters per token): Claude can't see real token counts or your remaining usage.
 
@@ -58,7 +60,7 @@ As a plugin, from inside Claude Code:
 /plugin install context-keeper@context-keeper
 ```
 
-Or copy the skill folder by hand so the file sits at `~/.claude/skills/context-keeper/SKILL.md` (or `.claude/skills/context-keeper/SKILL.md` inside one project).
+Or copy the whole skill folder by hand so the file sits at `~/.claude/skills/context-keeper/SKILL.md` (or `.claude/skills/context-keeper/SKILL.md` inside one project).
 
 In Claude Code, Claude writes `PROJECT_CONTEXT.md` into the project folder itself, so you never download or upload anything. Start a new session in the folder and type continue.
 
@@ -82,7 +84,8 @@ The method, the full numbers and the limits of the test are in [docs/benchmark.m
 ## Files in this repository
 
 ```
-skills/context-keeper/SKILL.md   the skill itself (this is all Claude reads)
+skills/context-keeper/SKILL.md   the skill itself (what Claude reads every chat)
+skills/context-keeper/references/  layout and rare cases, read only when needed
 .claude-plugin/                  plugin and marketplace files for Claude Code
 docs/                            walkthrough and benchmark write-up
 examples/                        sample notebook and handover message
