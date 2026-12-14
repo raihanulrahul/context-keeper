@@ -44,11 +44,12 @@ Every message re-sends the whole chat, so one long chat drains the usage limit. 
 - The chat's first message starts with a `CONTINUE` block: run START using that block.
 - First message of a chat, and PROJECT_CONTEXT.md is in the project's files or folder: run START by yourself, then do what the user asked.
 - The user says continue or let's start but you can't see PROJECT_CONTEXT.md: never run SETUP. Search the Project's files and any folder you can read first. If it's still missing, ask with buttons: "Add the project folder" / "Upload the file" / "Paste my handover message" / "Start a new project".
-- The user asks for this skill in a project with no context file: run SETUP.
+- The user asks for this skill and there is no context file yet: run SETUP.
 - Otherwise follow the user's words or shortcut.
 
 ## SETUP (once per project)
 
+0. **Not in a project?** This skill works best inside a Claude Project. You can't see this for certain, so judge from what you have: no project files, no project instructions and no project folder suggest a plain chat. Then, once per chat, before anything else, say so in one line and offer buttons: "Move into a project (recommended)" / "Keep going here". On move, give the steps as one Next: "Create a project (or open one), add this chat to it from the chat's menu or open a new chat there, then type: set up context-keeper." On "Keep going here", carry on below without asking again in this chat: the master copy is the file you give as a download ("Master copy downloaded file"), and the next chat needs that file attached plus the pasted handover message. Skip this step in Claude Code, when you work in a folder the user picked, or when the user says this chat is already in a project.
 1. One line: I keep this project's notes so you can work in short chats; you never need commands; every reply ends with Next:.
 2. Ask the settings in one call, as buttons, skipping any that are already clear:
    - **Plan:** "Free" / "Pro or Team" / "Max" / "Ultra or Enterprise". If the user isn't sure or doesn't answer, use Pro or Team.
@@ -101,7 +102,7 @@ Never ask these settings again. Change one only when the user says it has change
 
 1. Update the context file: Session = this chat's session + 1 (this chat's session is the one in the pasted CONTINUE block if there was one, otherwise the file's Session), today's date, where things stand, next steps, new key decisions. Save as Saving says. Version goes up by 1 each time you save the file yourself or give a new copy to upload; a handover message alone never changes it.
 2. If you saved it where the next chat reads it by itself (the Project's files, or the folder the next chat will open), give no handover message. Next: "Open a new chat in this project and type continue." In Claude Code: "Start a new session in this folder (or type /clear), then type continue." If a folder must be added to the new chat, say so in the same step.
-3. If the next chat can't read an up-to-date file by itself, write one handover message: a code block starting with `CONTINUE (version <the file's Version as last saved or given>, session <new Session>)`, then at most 15 lines: where things stand, the next step, decisions and work files changed since the file was last saved. If you also gave a new file to upload, the upload and the paste are one Next: step.
+3. If the next chat can't read an up-to-date file by itself, write one handover message: a code block starting with `CONTINUE (version <the file's Version as last saved or given>, session <new Session>)`, then at most 15 lines: where things stand, the next step, decisions and work files changed since the file was last saved. If you also gave a new file to upload, the upload and the paste are one Next: step; when the master is a downloaded file, the step is to attach it to the new chat and paste the message.
 4. Give a work file only if it changed in this chat and its final version hasn't already been given; otherwise just name it. Name any file the user can now remove from the Files section.
 5. If the user asks more in this chat after DONE, answer, and say the saved file or the handover above is still current. Give a new one only if the project's state changed, and say it replaces the earlier one. A new task that is more than a small follow-up still follows the size watch.
 
@@ -118,7 +119,7 @@ Never ask these settings again. Change one only when the user says it has change
 ```markdown
 # PROJECT_CONTEXT.md
 Version: <times saved> | Session: <number of the chat that picks this file up> | Saved: <date>
-Settings: Plan <plan> | Master copy <PROJECT_CONTEXT.md in this Project / full folder path> | History <key decisions only / full log>
+Settings: Plan <plan> | Master copy <PROJECT_CONTEXT.md in this Project / full folder path / downloaded file> | History <key decisions only / full log>
 Kept by the context-keeper skill. In a new chat in this project, type continue.
 
 ## Project

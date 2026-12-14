@@ -14,6 +14,7 @@ Fixes from the first real projects after the 1.0.0 release.
 - Pick-up on "continue": where Claude can save the notebook into the Project or project folder, it does so at every wrap-up and the next chat needs no pasted message.
 - One master copy rule, including copies under a subfolder such as `claude/`; a newer extra copy is merged before Claude offers to remove it.
 - Questions when a new chat can't see the notebook, instead of starting a fresh one.
+- In a chat that doesn't seem to be in a Claude Project, a one-time offer to move into one, with the short steps. Saying no keeps working with a downloaded notebook and handover messages.
 
 ### Changed
 - Choices must use the app's button tool when it has one (numbered list only as a fallback).

@@ -24,7 +24,7 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 
 The shortcuts are optional. Plain words work just as well.
 
-The first time, it asks up to three quick questions as buttons: your Claude plan, where to keep the notebook (only if there's a real choice), and whether you want a full history log. It never asks them again.
+If your chat doesn't seem to be in a Claude Project, it first offers once to move into one, since that is where it works best. The first time, it asks up to three quick questions as buttons: your Claude plan, where to keep the notebook (only if there's a real choice), and whether you want a full history log. It never asks them again.
 
 While you work, it also:
 - estimates how big the chat is and suggests a new chat at a point that fits your plan: early on Free, later on Pro, and only near the chat's real length on Max, Ultra and Enterprise (where it never stops you for cost);
