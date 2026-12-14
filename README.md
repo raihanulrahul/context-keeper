@@ -92,16 +92,54 @@ If a new chat ever doesn't pick up, open the project, click **Set project instru
 
 ### Claude Code
 
-As a plugin, from inside Claude Code:
+Claude Code is Claude's coding tool. You can use it in a terminal window or in the **Code** tab of the Claude desktop app. Pick **one** of the three ways below.
 
-```
-/plugin marketplace add raihanulrahul/context-keeper
-/plugin install context-keeper@context-keeper
-```
+**Way 1: you already uploaded the ZIP under Plugins (steps above).** Nothing more to do. The desktop app's Code tab also loads the skills turned on for your claude.ai account.
 
-Or copy the whole skill folder by hand so the file sits at `~/.claude/skills/context-keeper/SKILL.md` (or `.claude/skills/context-keeper/SKILL.md` inside one project).
+**Way 2: install it as a plugin, by copy and paste.** This needs Claude Code installed on your computer ([how to install it](https://code.claude.com/docs)).
 
-In Claude Code, Claude writes `PROJECT_CONTEXT.md` into the project folder itself, so you never download or upload anything. Start a new session in the folder and type continue.
+1. Open a terminal window:
+   - **Windows:** click **Start**, type `PowerShell`, and press **Enter**.
+   - **Mac:** press **Command + Space**, type `Terminal`, and press **Enter**.
+2. Copy this line, paste it into the window, and press **Enter**. Claude Code starts inside the window.
+   ```
+   claude
+   ```
+3. Copy this line, paste it, and press **Enter**. It tells Claude Code where context-keeper lives.
+   ```
+   /plugin marketplace add raihanulrahul/context-keeper
+   ```
+4. Copy this line, paste it, and press **Enter**. It installs context-keeper.
+   ```
+   /plugin install context-keeper@context-keeper
+   ```
+   If Claude Code asks where to install it, choose **Install for you (user scope)**, so it works in all your projects. At the end you'll see **Plugin is now active.** If you see **Run /reload-plugins to apply.**, Claude Code does that for you.
+5. Check it worked: copy this line, paste it, and press **Enter**. Open the **Installed** tab (press **Tab** to move between tabs) and look for **context-keeper**. Press **Esc** to close it.
+   ```
+   /plugin
+   ```
+
+Installed this way, it also works in the desktop app's **Code** tab, because both read the same settings on your computer.
+
+**Way 3: copy the folder by hand.**
+
+1. Unzip `context-keeper-v1.1.0.zip` (right-click it and choose **Extract All** on Windows, or double-click it on a Mac). You get a folder called `context-keeper` with `SKILL.md` inside it.
+2. Open the place where Claude Code looks for your skills. The folder's name starts with a dot, so it's hidden; this one line makes it if it's missing and opens it for you:
+   - **Windows:** open **PowerShell** (as in Way 2), then copy this line, paste it, and press **Enter**. A File Explorer window opens.
+     ```
+     New-Item -ItemType Directory -Force "$HOME\.claude\skills"; explorer "$HOME\.claude\skills"
+     ```
+   - **Mac:** open **Terminal** (as in Way 2), then copy this line, paste it, and press **Enter**. A Finder window opens.
+     ```
+     mkdir -p ~/.claude/skills && open ~/.claude/skills
+     ```
+3. Drag the whole `context-keeper` folder into that window. When you're done, the file sits at `.claude\skills\context-keeper\SKILL.md` inside your user folder (on a Mac, `~/.claude/skills/context-keeper/SKILL.md`).
+4. Check it worked: start Claude Code (`claude` in the terminal, or the **Code** tab in the desktop app), type `/`, and look for **context-keeper** in the list. If it isn't there, copy this line, paste it, and press **Enter**:
+   ```
+   /reload-skills
+   ```
+
+**Using it in Claude Code:** Claude writes `PROJECT_CONTEXT.md` into your project folder itself, so there's nothing to download or upload. To pick up later, start a new session in the same folder and type **continue**.
 
 ## A two-minute walkthrough
 
