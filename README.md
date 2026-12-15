@@ -19,6 +19,7 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 3. Work as usual. Before you close a chat, say **I'm done**. Claude tells you what it saved.
 4. In a new chat in the same project, paste the handover message if Claude gave you one; otherwise type **continue**. Claude tells you where you left off and carries on.
 5. Want to change something? Say **settings** and tap a button.
+6. Forgot what you can say? Type **keywords** to see every keyword and what it does.
 
 Optional: copy the chat name Claude suggests (`Bakery plan-2`) and rename the new chat with it.
 
@@ -48,6 +49,8 @@ Optional: copy the chat name Claude suggests (`Bakery plan-2`) and rename the ne
 - **One clear next step.** Every reply ends with one **Next:** line that says exactly what to do now.
 - **Picks up where you left off.** A new chat opens with two lines: what you finished last time and what Claude does now. At **I'm done**, one line says what was saved.
 - **No commands to learn.** Plain words work ("let's start", "where are we?", "I'm done for today"). Shortcuts are there if you like them (below).
+- **Keywords on request.** Type **keywords** and Claude lists every keyword and what it does.
+- **Settings as buttons.** Say **settings** to see your notebook's settings and change one with a tap.
 - **No setup pasting.** Nothing to paste into the project's instructions.
 - **Your language.** Buttons and messages come in the language you write in.
 
@@ -61,7 +64,9 @@ Optional: copy the chat name Claude suggests (`Bakery plan-2`) and rename the ne
 - **Off switch.** Say "stop the size messages" to turn the size watch off, "stop the update checks" to turn the update notice off (both for that project), or "stop using context-keeper" to make it go quiet for the rest of that chat. "Turn the size messages back on" and "start the update checks" undo the first two. Add "just for this chat" or "for today" to switch the size messages off for one chat only. In a shared project, if you didn't say which, Claude first asks "Just for this chat" / "For everyone in this project". "No buttons" or "no Next: lines" is kept as a rule for that project. To stop for good in a project, delete `PROJECT_CONTEXT.md` from the Files section or folder (download it first to keep the notes; to start again later, upload it back and type continue).
 - **Works with 1.0.0 projects.** An older notebook keeps working; the first chat asks your plan (and, if the old notebook mentions a history file, whether to keep a full log) and carries over your decisions.
 
-### Commands (optional)
+### Keywords (optional)
+
+Type **keywords** at any time to see this list in the chat.
 
 | You say (or click) | What happens |
 |---|---|
@@ -72,6 +77,10 @@ Optional: copy the chat name Claude suggests (`Bakery plan-2`) and rename the ne
 | "show me the notebook" / "is it saved?" | Claude shows the last saved text, or says what is saved and what is still waiting. Nothing is saved |
 | "here's the new version of…" / `UPDATED file-name` | Claude switches to the newer file you attached |
 | "move this chat into a project" / `IMPORT` | Claude turns an existing long chat into a project with a notebook |
+| "keywords" / "what can I say?" | Claude lists every keyword and what it does. Nothing is saved |
+| "stop the size messages" / "turn the size messages back on" | Turns the chat-size warnings off or on for this project |
+| "stop the update checks" / "start the update checks" | Turns the new-version notice off or on for this project |
+| "stop using context-keeper" / "use context-keeper again" | Claude goes quiet for this chat, or starts helping again |
 
 The size estimates are rough (about 4 characters per token): Claude can't see real token counts or your remaining usage.
 
