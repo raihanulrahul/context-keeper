@@ -1,7 +1,7 @@
 # PROJECT_CONTEXT.md
 Version: 3 | Session: 3 | Saved: 2026-12-14
 Settings: Name Trip splitter | Plan Free | Master copy PROJECT_CONTEXT.md in this Project | History key decisions only | Size watch on | Update notice none
-Kept by the context-keeper skill. In a new chat in this project, type continue.
+Kept by the context-keeper skill. In a new chat in this project, type continue (with a downloaded master copy: attach this file and paste the handover message).
 
 ## Project
 - What it is (one line): One-page web tool that splits shared trip expenses between friends

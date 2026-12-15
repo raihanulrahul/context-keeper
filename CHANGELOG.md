@@ -60,7 +60,7 @@ All notable changes to context-keeper are listed here. The format follows
 - Saying "save" mid-chat gives you a file to upload where Claude can't save it itself (or the full notebook as a message if you can't upload), and Claude never says "saved" unless it is.
 - Shared projects where Claude can't save: the upload step warns not to replace a newer copy someone else uploaded.
 - A new project with no files yet no longer tells you that you're outside your project without a way to carry on.
-- Claude Code in a git repo: Claude asks once whether to keep the notebook in git (it then follows your code, and Claude commits it with your work) or out of git; in a cloud session without it, Claude gives the whole notebook as a message to paste into the next session.
+- Claude Code in a git repo: Claude asks once whether to keep the notebook in git (it then follows your code: Claude commits it with your work and at wrap-up, and pushes it when your work is pushed) or out of git; in a cloud session without it, Claude gives the whole notebook as a message to paste into the next session.
 - A handover pasted where Claude can't see the notebook never produces a file that would replace the real one.
 - The "can't find the notebook" question never shows more than four buttons, the most the button tool allows.
 - If the last chat may have ended without a handover, a first message with no task ("continue", a greeting or the skill's name) first asks whether you have changes to paste, instead of redoing work.
@@ -68,7 +68,11 @@ All notable changes to context-keeper are listed here. The format follows
 - Upload steps now say how: download the file, open the project's page, and add it under Files with +.
 - Asking for a shorter handover tightens the wording but never drops a rule, decision or next step.
 - The start-of-chat check that finds the newest notebook copy (file, pasted or saved handover, past chats) is now one rule, and saving follows one rule: anything that changes what the notebook records is saved in that reply, or carried in the next handover.
-- Claude Code in a git repo: Claude never commits, stashes or reverts the notebook unless you ask, and restores its newer text if a checkout rolls it back.
+- Two handover messages pasted in one chat: Claude uses the newer one and adds anything finished that only the other shows.
+- A lone "done" or "ok" right after an upload step means you did the step; it no longer ends the chat.
+- A view-only team member, who can't change the project's files, gets the notebook as a downloaded master copy to attach to each new chat.
+- The size estimate now counts tool results and screenshots.
+- Claude Code in a git repo: Claude never stashes or reverts the notebook unless you ask, and commits it only if you chose "Keep it in git", already track it (then only along with your own commits), or ask. It restores its newer text if a checkout rolls it back.
 
 ## [1.1.0] - 2026-12-14
 

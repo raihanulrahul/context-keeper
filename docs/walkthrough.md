@@ -10,7 +10,7 @@ The project is new and its Files section is empty.
 >
 > **Claude:** I'll keep this project's notes so you can work in short chats. You never need commands, and every reply ends with a Next: line. Before leaving a chat, say I'm done so I can give you everything to carry over.
 >
-> Next: Tap your answers below.
+> Next: Tap your answer below.
 > *[buttons]* Which Claude plan are you on? **Free** · **Pro or Team** · **Max** · **Ultra or Enterprise**
 > *[buttons]* How much history should I keep? **Key decisions only (recommended)** · **Also keep a full log**
 
@@ -57,8 +57,10 @@ This first chat gives the notebook again because work was finished after the set
 
 You open a new chat in the same project and paste the block.
 
-> **Claude:** Picking up: skeleton done, next is the add-expense form. I'll start with the form fields.
+> **Claude:** Picking up: skeleton done, next is the add-expense form. I'm using index.html from the Files section (last changed in session 1); if you have a newer copy, attach it before you use my result.
 > …
+> Before you leave, say I'm done so I can give you the handover.
+>
 > Next: Open index.html on your phone and tell me if the form fits the screen.
 
 If you type just "continue" instead, Claude carries on from the notebook and adds one line: "If you have a newer handover message, paste it any time. Before you leave, say I'm done so I can give you the handover."
