@@ -21,7 +21,7 @@ These are instructions to a language model, not a technical guarantee. Don't put
 
 ## Checking what you install
 
-Before installing any skill, read its `SKILL.md`. This one is about 150 lines, plus two short reference files. If you downloaded the ZIP from somewhere other than this repository's Releases page, compare it with the files here.
+Before installing any skill, read its `SKILL.md`. This one is about 160 lines, plus two short reference files. If you downloaded the ZIP from somewhere other than this repository's Releases page, compare it with the files here.
 
 ## Reporting a problem
 

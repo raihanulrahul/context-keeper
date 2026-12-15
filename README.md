@@ -168,7 +168,7 @@ Installed this way, it also works in the desktop app's **Code** tab, because bot
   claude plugin update context-keeper@context-keeper
   ```
   Or, inside Claude Code: type `/plugin`, open the **Installed** tab, select **context-keeper**, and choose **Update now**. Then close Claude Code and start it again in your project folder.
-- **Way 3:** delete the old `context-keeper` folder from your skills folder and drag the new one in (Way 3, steps 1 to 3). Then start a new session. If Claude's update message names a plugin command, ignore it and do this instead.
+- **Way 3:** delete the old `context-keeper` folder from your skills folder and drag the new one in (Way 3, steps 1 to 3). Then close the window, follow **To use it in a project** under Way 2, and type **continue**. If Claude's update message names a plugin command, ignore it and do this instead.
 
 ## A two-minute walkthrough
 

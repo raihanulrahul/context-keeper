@@ -25,7 +25,7 @@ All notable changes to context-keeper are listed here. The format follows
 - Past the hand-over point, only the size-watch buttons show; never two sets for one question, and none before the first finished task. "New chat" and "Do it here" now both lead to a clear next step.
 - The Next: line comes just before the buttons, so the buttons stay the last thing in the reply.
 - The session number stays the same for the whole chat, even after a mid-chat save.
-- Work in units: Claude saves the notebook after each finished task and hands over only right after a finished task, and only when the chat is past the size mark for the plan. It doesn't stop mid-task unless one task runs very long (then it stops at a natural checkpoint), so a long first reply can hand over safely without looping.
+- Work in units: where Claude can save, it saves the notebook after each finished task, and it hands over only right after a finished task, and only when the chat is past the size mark for the plan. It doesn't stop mid-task unless one task runs very long (then it stops at a natural checkpoint), so a long first reply can hand over safely without looping.
 - "continue" does the first next step as one task, then stops and says what comes next.
 - If the plan isn't answered, the notebook says "Plan not known" and the next chat asks again, instead of quietly assuming Pro or Team.
 - Setup saves the notebook once, as Version 1, Session 1; saves during a chat keep that chat's session number, marked "(open)" until the chat hands over.
@@ -59,6 +59,8 @@ All notable changes to context-keeper are listed here. The format follows
 - Several tasks asked in one message are all finished before an automatic wrap-up.
 - Saying "save" mid-chat gives you a file to upload where Claude can't save it itself, and Claude never says "saved" unless it is.
 - Shared projects where Claude can't save: the upload step warns not to replace a newer copy someone else uploaded.
+- A new project with no files yet no longer tells you that you're outside your project without a way to carry on.
+- Claude Code cloud sessions: Claude asks once whether to commit the notebook with your work or give a handover each time, so it isn't lost when the session ends.
 - The start-of-chat check that finds the newest notebook copy (file, pasted or saved handover, past chats) is now one rule, and saving follows one rule: anything that changes what the notebook records is saved in that reply, or carried in the next handover.
 - Claude Code in a git repo: Claude never commits, stashes or reverts the notebook unless you ask, and restores its newer text if a checkout rolls it back.
 
