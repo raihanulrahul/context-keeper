@@ -24,7 +24,7 @@ All notable changes to context-keeper are listed here. The format follows
 - Every choice and yes/no question now uses the app's button tool, including questions about the user's own work. Claude loads the tool first when the app lists it only by name.
 - Past the hand-over point, only the size-watch buttons show; never two sets for one question, and none before the first finished task. "New chat" and "Do it here" now both lead to a clear next step.
 - The Next: line comes just before the buttons, so the buttons stay the last thing in the reply.
-- The session number stays the same for the whole chat, even after a mid-chat save.
+- The session number stays the same for the whole chat, even after a mid-chat save; only a newer handover pasted later moves it up.
 - Work in units: where Claude can save, it saves the notebook after each finished task, and it hands over only right after a finished task, and only when the chat is past the size mark for the plan. It doesn't stop mid-task unless one task runs very long (then it stops at a natural checkpoint), so a long first reply can hand over safely without looping.
 - "continue" does the first next step as one task, then stops and says what comes next.
 - If the plan isn't answered, the notebook says "Plan not known" and the next chat asks again, instead of quietly assuming Pro or Team.
