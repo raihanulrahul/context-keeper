@@ -12,13 +12,15 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 - Works on claude.ai (free and paid plans), the Claude desktop app and Claude Code.
 - Free, and licensed under Apache 2.0. The skill's own text adds about 16,000 tokens to each chat.
 
-## First time here?
+## Quick start
 
-1. Upload the skill once (see Install below).
-2. Click **Projects** in the sidebar, open or create a project (**+ New Project**), start a chat and say "use context-keeper". Answer a few quick buttons (your plan and a couple of choices); that's the only setup.
-3. Work as usual. Before closing a chat, say **I'm done**. When Claude says it's time, open a new chat in the same project and paste the handover message if Claude gave you one; otherwise type **continue**.
-4. Optional: copy the chat name Claude suggests (`Bakery plan-2`) and rename the new chat with it.
-5. Too many size messages? Say "stop the size messages". Don't want update notices? Say "stop the update checks". Both apply to that project. Want it quiet in this chat? Say "stop using context-keeper" (say "use context-keeper again" to bring it back).
+1. Install the skill once: follow **Install** below (claude.ai and the desktop app: download one ZIP, turn on one switch, upload the ZIP; Claude Code: a few lines to copy and paste).
+2. Click **Projects** in the sidebar, open or create a project (**+ New Project**), start a chat and say "use context-keeper". Tap your answers to a few quick buttons; that's the only setup.
+3. Work as usual. Before you close a chat, say **I'm done**. Claude tells you what it saved.
+4. In a new chat in the same project, paste the handover message if Claude gave you one; otherwise type **continue**. Claude tells you where you left off and carries on.
+5. Want to change something? Say **settings** and tap a button.
+
+Optional: copy the chat name Claude suggests (`Bakery plan-2`) and rename the new chat with it.
 
 ## Features
 
@@ -44,6 +46,7 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 - **Suggests a project.** In a chat that doesn't seem to be in a Claude Project, it offers once to move into one, with a copy-ready project name and the short steps. Say no and it keeps working with a downloaded notebook.
 - **Copy-ready chat names.** At setup and at every handover it suggests the next chat's name (`Bakery plan-1`, `Bakery plan-2`…) in a block you copy with one tap. Optional.
 - **One clear next step.** Every reply ends with one **Next:** line that says exactly what to do now.
+- **Picks up where you left off.** A new chat opens with two lines: what you finished last time and what Claude does now. At **I'm done**, one line says what was saved.
 - **No commands to learn.** Plain words work ("let's start", "where are we?", "I'm done for today"). Shortcuts are there if you like them (below).
 - **No setup pasting.** Nothing to paste into the project's instructions.
 - **Your language.** Buttons and messages come in the language you write in.
@@ -65,6 +68,7 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 | "let's start" / "continue" / `START` | Claude reads the notebook and picks up where you stopped |
 | "where are we?" / `STATUS` | Three lines: where things stand, the next step, anything Claude needs from you, plus which files belong in the project |
 | "I'm done for today" / `DONE` | Claude saves the notebook (or, where it can't, writes a short handover message) so the next chat picks up. A plain goodbye ("bye") does this only where Claude can't save (or in a Claude Code cloud session) and something is waiting to be saved |
+| "settings" | Claude shows your notebook's settings (plan, size messages, update checks) with buttons to change them |
 | "show me the notebook" / "is it saved?" | Claude shows the last saved text, or says what is saved and what is still waiting. Nothing is saved |
 | "here's the new version of…" / `UPDATED file-name` | Claude switches to the newer file you attached |
 | "move this chat into a project" / `IMPORT` | Claude turns an existing long chat into a project with a notebook |
@@ -81,7 +85,7 @@ The steps are the same in both.
 > ## START A NEW CHAT AFTER INSTALLING OR UPGRADING
 > **A chat that was already open keeps using the old version. Open a new chat in your project. First time: say "use context-keeper". Already set up: paste the handover message if Claude gave you one; otherwise type continue.**
 
-**1. Download the skill.** On the [latest release](https://github.com/raihanulrahul/context-keeper/releases/latest) page, download `context-keeper-v1.1.1.zip`. Don't unzip it.
+**1. Download the skill.** On the [latest release](https://github.com/raihanulrahul/context-keeper/releases/latest) page, download `context-keeper-v1.2.0.zip`. Don't unzip it.
 - Mac with Safari: if you find a `context-keeper` folder in **Downloads** instead of the ZIP, right-click the folder, choose **Compress "context-keeper"**, and use the `context-keeper.zip` this makes.
 
 **2. Turn on file creation** (skills need it). Open **Settings > Capabilities** and turn on **Create and edit files**.
@@ -142,7 +146,7 @@ Installed this way, it also works in the desktop app's **Code** tab, because bot
 
 **Way 3: copy the folder by hand.**
 
-1. Download `context-keeper-v1.1.1.zip` from the latest release page (step 1 above).
+1. Download `context-keeper-v1.2.0.zip` from the latest release page (step 1 above).
    - **Windows:** right-click it, choose **Extract All**, click **Extract**, and open the folder this makes. The `context-keeper` folder inside it is the one you need.
    - **Mac:** double-click it (skip this if Safari already unzipped it). The `context-keeper` folder that appears next to it is the one you need.
    Either way, opening that folder shows `SKILL.md`.

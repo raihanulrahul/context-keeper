@@ -4,6 +4,14 @@ All notable changes to context-keeper are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - unreleased
+
+### Added
+- A new chat opens with two short lines: what was finished last time, and what Claude does now.
+- At "I'm done", one line says what was recorded: "Saved:" where Claude saved the notebook where the next chat reads it, "In the file:" for a file it gives you, "In the handover:" for a handover message.
+- Say "settings" to see the notebook's settings, with buttons to turn the size messages or update checks off or on, or change your plan.
+- README: a short quick start at the top.
+
 ## [1.1.1] - unreleased
 
 ### Added

@@ -49,6 +49,8 @@ In the first reply that passes the handover point, it finishes the step in hand 
 > - index.html (full copy above)
 > ```
 >
+> In the file: three-tab skeleton, 1 decision, next step updated.
+>
 > Next: In the Files section, delete the old PROJECT_CONTEXT.md, upload the new one and index.html, then open a new chat from this project's page and paste the CONTINUE message above (use the block's copy button).
 
 This first chat gives the notebook again because work was finished after the setup copy. In later chats, a handover message alone usually carries the changes. If you ask something else in this chat, Claude answers and points to the message above instead of printing it again. (Where Claude can save into your project by itself, copies it saves mid-chat say `Session: 1 (open)` until the handover.)
@@ -57,7 +59,8 @@ This first chat gives the notebook again because work was finished after the set
 
 You open a new chat in the same project and paste the block.
 
-> **Claude:** Picking up: skeleton done, next is the add-expense form. I'm using index.html from the Files section (last changed in session 1); if you have a newer copy, attach it before you use my result.
+> **Claude:** Last time: page skeleton with three tabs.
+> Now: the add-expense form and the expense list. I'm using index.html from the Files section (last changed in session 1); if you have a newer copy, attach it before you use my result.
 > …
 > Before you leave, say I'm done so I can give you the handover.
 >

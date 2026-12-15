@@ -1,6 +1,6 @@
 {
   "name": "context-keeper",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Keeps a Claude project going across short chats with one small PROJECT_CONTEXT.md notebook, plan-aware handovers and pick-up on continue.",
   "author": {
     "name": "Md. Raihanul Islam Rahul",
