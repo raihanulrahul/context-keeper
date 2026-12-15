@@ -63,6 +63,8 @@ All notable changes to context-keeper are listed here. The format follows
 - Claude Code in a git repo: Claude asks once whether to keep the notebook in git (it then follows your code, and Claude commits it with your work) or out of git; in a cloud session without it, Claude gives the whole notebook as a message to paste into the next session.
 - A handover pasted where Claude can't see the notebook never produces a file that would replace the real one.
 - The "can't find the notebook" question never shows more than four buttons, the most the button tool allows.
+- If the last chat ended without a handover, "continue" first asks whether you have changes to paste, instead of redoing work.
+- Upload steps now say how: download the file, open the project's page, and add it under Files with +.
 - Asking for a shorter handover tightens the wording but never drops a rule, decision or next step.
 - The start-of-chat check that finds the newest notebook copy (file, pasted or saved handover, past chats) is now one rule, and saving follows one rule: anything that changes what the notebook records is saved in that reply, or carried in the next handover.
 - Claude Code in a git repo: Claude never commits, stashes or reverts the notebook unless you ask, and restores its newer text if a checkout rolls it back.
