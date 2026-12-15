@@ -13,7 +13,7 @@ authors:
     website: "https://raihanulrahul.com"
 version: "1.2.0"
 doi: "10.5281/zenodo.25150420"
-date-released: "2026-12-14"
+date-released: "2026-12-15"
 license: Apache-2.0
 repository-code: "https://github.com/raihanulrahul/context-keeper"
 url: "https://github.com/raihanulrahul/context-keeper"

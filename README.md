@@ -14,6 +14,10 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 
 ## Quick start
 
+[![Watch the 2-minute quick start video](docs/quick-start-video-thumbnail.png)](https://github.com/raihanulrahul/context-keeper/releases/download/v1.2.0/context-keeper-quick-start-v1.2.0.mp4)
+
+Prefer to watch? Click the picture above to download the 2-minute quick start video (MP4), then open it.
+
 1. Install the skill once: follow **Install** below (claude.ai and the desktop app: download one ZIP, turn on one switch, upload the ZIP; Claude Code: a few lines to copy and paste).
 2. Click **Projects** in the sidebar, open or create a project (**+ New Project**), start a chat and say "use context-keeper". Tap your answers to a few quick buttons; that's the only setup.
 3. Work as usual. Before you close a chat, say **I'm done**. Claude tells you what it saved.

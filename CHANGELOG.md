@@ -4,16 +4,16 @@ All notable changes to context-keeper are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [1.2.0] - unreleased
+## [1.2.0] - 2026-12-15
 
 ### Added
 - A new chat opens with two short lines: what was finished last time, and what Claude does now.
 - At "I'm done", one line says what was recorded: "Saved:" where Claude saved the notebook where the next chat reads it, "In the file:" for a file it gives you, "In the handover:" for a handover message.
 - Say "settings" to see the notebook's settings, with buttons to turn the size messages or update checks off or on, or change your plan.
 - Type "keywords" to see every keyword and what it does.
-- README: a short quick start at the top, and a Keywords section listing every keyword.
+- README: a short quick start at the top, a Keywords section listing every keyword, and a 2-minute quick start video.
 
-## [1.1.1] - unreleased
+## [1.1.1] - not released on its own (included in 1.2.0)
 
 ### Added
 - Update notice: where Claude can fetch web pages, it checks the latest release on GitHub when it starts and tells you once per new version, in one line with the update steps. It sends nothing about you or your project, installs nothing, and "stop the update checks" turns it off.
