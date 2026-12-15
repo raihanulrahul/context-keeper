@@ -156,6 +156,14 @@ All notable changes to context-keeper are listed here. The format follows
 - When you can't upload, the wrap-up and "where are we?" no longer name an upload step for changed work files.
 - Shared projects: a handover pasted over a teammate's notebook keeps both people's notes; if you can't upload, Claude says once that teammates won't see the notes until the file is uploaded.
 - Long rules in the skill (buttons, the missing-notebook steps, damaged or hand-written files, the handover message) are split into short points.
+- A notebook moved from a Claude Project into a computer folder (for example when you start using Claude Code): Claude says once that the Project's copy now falls behind, and to replace it with the folder's file or delete it there. In a shared project, every wrap-up repeats that step. If the Project's copy shows a higher Version or a teammate's notes, Claude first asks you to paste its text, so nothing is overwritten.
+- A notebook kept in a folder and carried through chats elsewhere (a phone, say): each of those chats hands over the whole notebook, so the next chat or session never gets a changes-only message with no notebook behind it.
+- A pasted whole-notebook handover is no longer followed by a request for the file or by the "doesn't seem to be inside your project" line, and it counts as the folder's newest copy.
+- The "Name the new chat" line is left out when the next stop is a session in a folder.
+- Shared projects: "can't upload files" is noted with who said it and holds only for them; "stop the size messages" first asks "Just for this chat" / "For everyone in this project".
+- A work file that is gone: Claude points to where its master copy lives, or to the chat that gave it. Where Claude reads the master copy itself, it no longer says a newer one should be attached.
+- Git branches: the branch lookup also runs when a chat starts with a pasted handover; with equal Versions on two branches Claude takes the higher Session, then the later date, and names both; in a shared repo the cloud-session branch question is asked once per branch.
+- The off switch rule is split into short points.
 
 ## [1.1.0] - 2026-12-14
 
