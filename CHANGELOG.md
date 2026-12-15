@@ -48,6 +48,10 @@ All notable changes to context-keeper are listed here. The format follows
 - Typing "continue" later in a chat does one task, not every next step at once; when the skill loads mid-chat, it runs the start checks first.
 - "Move this chat into a project" works from a plain chat with no notebook yet, and loads the skill by itself.
 - A chat started by pasting a handover now reminds you once to say "I'm done" before leaving, so its work isn't lost.
+- Work from a chat you closed without "I'm done" is picked up from past chats where Claude can search them; Claude says what it added and asks for any work file that changed there.
+- Before suggesting you remove a file from the Files section, Claude checks it isn't the only copy and tells you to download it first if it might be.
+- Trimming a long notebook never cuts a list you asked Claude to keep (a glossary, dates); it offers to move it to its own file instead.
+- A handover message saved as a file in the Files section, or attached, is read like a pasted one.
 - Claude Code in a git repo: Claude never commits, stashes or reverts the notebook unless you ask, and restores its newer text if a checkout rolls it back.
 
 ## [1.1.0] - 2026-12-14
