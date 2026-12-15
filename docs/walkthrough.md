@@ -8,15 +8,19 @@ The project is new and its Files section is empty.
 
 > **You:** Use context-keeper. I want to build a small web page that splits trip expenses between friends.
 >
-> **Claude:** I'll keep this project's notes so you can work in short chats. You never need commands, and every reply ends with a Next: line.
-> *[buttons]* Which Claude plan are you on? **Free** · **Pro or Team** · **Max** · **Ultra or Enterprise**
-> *[buttons]* How much history should I keep? **Key decisions only (recommended)** · **Also keep a full log**
+> **Claude:** I'll keep this project's notes so you can work in short chats. You never need commands, and every reply ends with a Next: line. Before leaving a chat, say I'm done so I can give you everything to carry over.
 >
 > Next: Tap your answers below.
+> *[buttons]* Which Claude plan are you on? **Free** · **Pro or Team** · **Max** · **Ultra or Enterprise**
+> *[buttons]* How much history should I keep? **Key decisions only (recommended)** · **Also keep a full log**
+
+(In a brand-new, empty project Claude may also ask whether the chat is in a project; you'd tap **I'm already in one**.)
 
 You tap **Free** and **Key decisions only**. Claude fills in the notebook from what you've said, gives you `PROJECT_CONTEXT.md` to download, and says:
 
 > In the Files section, upload this file. The name must be exactly PROJECT_CONTEXT.md.
+>
+> Name this chat: `Trip splitter-1`
 
 Then it starts on the first task. Every reply ends with one Next: line.
 
@@ -24,16 +28,17 @@ Then it starts on the first task. Every reply ends with one Next: line.
 
 On the free plan, after a while Claude adds one line to a reply:
 
-> Heads-up: this chat is about 18,000 tokens. On the free plan I'll hand over at about 24,000.
+> Heads-up: this chat is about 18,000 tokens. I'll hand over after the first task I finish past about 24,000. Say I'm done before you leave, so I can give you the handover.
 
 In the first reply that passes the handover point, it finishes the step in hand and wraps up. (On Max, Ultra and Enterprise this happens much later, and never just to save usage.)
 
 ## The handover
 
-> **Claude:** This chat has reached about 24,000 tokens, so I'm handing over now.
+> **Claude:** This chat has reached about 24,000 tokens, so I'm handing over now. Here's the updated notebook (it replaces the copy from setup) and index.html.
 >
 > ```
-> CONTINUE (version 1, session 2)
+> CONTINUE (version 2, session 2)
+> Project: Trip splitter
 > Where things stand: page skeleton with three tabs works on a phone.
 > Next step: build the add-expense form and the expense list.
 > Decisions since the file was saved:
@@ -42,9 +47,11 @@ In the first reply that passes the handover point, it finishes the step in hand 
 > - index.html (full copy above)
 > ```
 >
-> Next: Open a new chat in this project and paste the message above.
+> Name the new chat: `Trip splitter-2`
+>
+> Next: In the Files section, delete the old PROJECT_CONTEXT.md, upload the new one and index.html, then open a new chat in this project and paste the message above.
 
-Nothing important changed in the plan, so the notebook isn't given again this time; the handover carries the changes. If you ask something else in this chat, Claude answers and points to the message above instead of printing it again.
+This first chat gives the notebook again because work was finished after the setup copy. In later chats, a handover message alone usually carries the changes. If you ask something else in this chat, Claude answers and points to the message above instead of printing it again. (Where Claude can save into your project by itself, copies it saves mid-chat say `Session: 1 (open)` until the handover.)
 
 ## Chat 2: picking up
 
@@ -54,7 +61,7 @@ You open a new chat in the same project and paste the block.
 > …
 > Next: Open index.html on your phone and tell me if the form fits the screen.
 
-If you type just "continue" instead, Claude asks once, with buttons, whether you have a handover message to paste or it should carry on from the notebook.
+If you type just "continue" instead, Claude carries on from the notebook and adds one line: "If you have a newer handover message, paste it any time. Before you leave, say I'm done so I can give you the handover."
 
 ## Chat 3 and onwards
 

@@ -6,15 +6,27 @@ All notable changes to context-keeper are listed here. The format follows
 
 ## [1.1.1] - unreleased
 
+### Added
+- Update notice: where Claude can fetch web pages, it checks the latest release on GitHub when it starts and tells you once per new version, in one line with the update steps. It sends nothing about you or your project, installs nothing, and "stop the update checks" turns it off.
+- If the notebook grows past about 60 lines, Claude offers to trim it.
+- Handover messages now carry a `Project:` line; if it doesn't match the notebook's name, Claude asks which project the chat is for instead of merging.
+- "Stop the update checks" / "start the update checks", "turn the size messages back on", and "use context-keeper again" to undo "stop using context-keeper".
+- A damaged notebook (empty, cut off, no Version line) is never saved over; Claude offers to rebuild it or take a good copy. A deleted notebook can be recovered from the last chat.
+- Notebooks named with different letter case, " (1)" or ".txt" are recognised.
+- A "not sure" answer to the plan question sticks, so you aren't asked again every chat.
+- Where Claude can't save the notebook itself, setup tells you to say "I'm done" before leaving a chat.
+
 ### Fixed
 - A notebook made or last saved by an older version (no `Settings:` line) now always gets the plan question as buttons in the first reply, even when the chat starts with a pasted handover message or only a task. Before, this step lived only in a side file and could be skipped.
 - The `Settings:` line is now added at the next save and every saved copy has one. Before, such a notebook could be saved again without it.
 - Every choice and yes/no question now uses the app's button tool, including questions about the user's own work. Claude loads the tool first when the app lists it only by name.
-- Past the hand-over point, only the size-watch buttons show; never two sets for one question. "New chat" and "Do it here" now both lead to a clear next step.
+- Past the hand-over point, only the size-watch buttons show; never two sets for one question, and none before the first finished task. "New chat" and "Do it here" now both lead to a clear next step.
 - The Next: line comes just before the buttons, so the buttons stay the last thing in the reply.
 - The session number stays the same for the whole chat, even after a mid-chat save.
-- Claude never hands over in its reply to a chat's first message, even after a long build in that reply; it gives a heads-up and hands over after the next finished task.
-- Setup saves the notebook once, as Version 1, Session 1; saves during a chat keep that chat's session number.
+- Work in units: Claude saves the notebook after each finished task and hands over only right after a finished task, and only when the chat is past the size mark for the plan. It doesn't stop mid-task unless one task runs very long (then it stops at a natural checkpoint), so a long first reply can hand over safely without looping.
+- "continue" does the first next step as one task, then stops and says what comes next.
+- If the plan isn't answered, the notebook says "Plan not known" and the next chat asks again, instead of quietly assuming Pro or Team.
+- Setup saves the notebook once, as Version 1, Session 1; saves during a chat keep that chat's session number, marked "(open)" until the chat hands over.
 - The notebook is always the PROJECT_CONTEXT.md file, never a memory note.
 - The skill's description now starts with when to load it and "never guess the plan", so short skill lists still show it.
 

@@ -5,21 +5,22 @@ Read the section you need; the rest of the skill still applies.
 ## More than one PROJECT_CONTEXT.md
 
 You may find copies in the Project and a folder, or under a subfolder such as claude/ (where some save tools put files).
-1. The master is at the place its Settings line names; any copy in this Project (top level or a subfolder) counts as the same place. Within that place, or if none is named, the master is the copy you can write yourself; if you can write none, the one with the higher Version.
+Copies are the same notebook only if their Settings Name (or, without one, their "What it is" line) clearly name the same project (ignore letter case and small wording; a Name may be short for the What it is line). If they differ, merge nothing: ask with one button per name which project this chat is for.
+1. The master is at the place its Settings line names; any copy in this Project (top level or a subfolder) counts as the same place. Within that place, or if none is named, the master is the copy you can write yourself; if you can write both or neither, the one with the higher Version; if their Versions are equal, the top-level copy.
 2. If another copy has a higher Version than the master, merge what it adds into the master and save it with that higher Version + 1, and say so in one line. Ignore a copy with an equal or lower Version.
 3. Offer buttons: "Remove the extra copy" / "Not now". If you can't delete files, skip the buttons and name the exact copy for the user to delete.
 4. Never update two copies.
 
 ## File made or last saved by an older version (no Settings line)
 
-1. SKILL.md START step 2 covers the plan question and the Settings line: ask only the plan, as buttons, in the first reply, and never save the file without the Settings line.
-2. Treat "Live decisions" as Key decisions and keep any "Project-specific notes" section.
-3. Read PROJECT_HISTORY.md only if it is attached or in the Files section. If it's in the Files section, carry still-open decisions and known issues into Where things stand and save them in the same save as the plan answer (where you can't write the file, the file you give at this chat's DONE). If you saved it yourself, ask the user to remove PROJECT_HISTORY.md from the Files section; if you gave a file to upload, "replace PROJECT_CONTEXT.md, then delete PROJECT_HISTORY.md" is one Next: step.
-4. Older versions counted Session as the chat that wrote the file; from now on it is the chat that picks it up (START step 2 gives this chat's number).
+1. SKILL.md START step 3 covers the plan question and the Settings line: ask only the plan (outside Claude Code), as buttons, in the first reply, and never save the file without the Settings line.
+2. Treat "Live decisions" as Key decisions and keep any "Project-specific notes" section and any other section the template doesn't have.
+3. Read PROJECT_HISTORY.md only if it is attached or in the Files section. If it's in the Files section, carry still-open decisions and known issues into Where things stand in the first save that adds the Settings line (where you can't write the file, the file you give at this chat's DONE). If you saved it yourself, ask the user to remove PROJECT_HISTORY.md from the Files section; if you gave a file to upload, "replace PROJECT_CONTEXT.md, then delete PROJECT_HISTORY.md" is one Next: step.
+4. Older versions counted Session as the chat that wrote the file; from now on it is the chat that picks it up (START step 6 gives this chat's number; saves during a chat carry "(open)").
 
 ## IMPORT (moving an existing chat into a project)
 
-1. Use this chat as the source. Ask only SETUP's settings (say "a Claude Project", since this chat may be outside one), then fill the template.
+1. If a PROJECT_CONTEXT.md already exists here, don't set up again: add what this chat adds to it, keep its settings, and save it as Version + 1. Otherwise use this chat as the source. Ask only SETUP's settings (say "a Claude Project", since this chat may be outside one), then fill the template.
 2. For each work file: if last changed here, give it in full; if a newer copy may exist elsewhere, say so and ask for that copy.
 3. Give the steps as one Next: open or create a project (give its name in a code block); put the context file where the user chose (save it yourself if you can); upload only the work files the next task needs; open a new chat there and type continue. Stop using this old chat.
 

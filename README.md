@@ -8,7 +8,7 @@ Every message you send re-sends the whole chat, so one long chat uses up your us
 
 It is written for beginners on claude.ai: you never have to remember a command, choices come as buttons where your app shows them, and every reply ends with one line that starts with **Next:** and tells you the one thing to do.
 
-- Plain text only: no scripts, no network access, nothing to run.
+- Plain text only: no scripts, nothing to run. Its only network use is a check of this repo's latest release number, on by default ("stop the update checks" turns it off for that project), which sends nothing about you or your project.
 - Works on claude.ai (free and paid plans), the Claude desktop app and Claude Code.
 - Licensed under Apache 2.0.
 
@@ -16,9 +16,9 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 
 1. Upload the skill once (see Install below).
 2. Click **Projects** in the sidebar, open or create a project (**+ New Project**), start a chat and say "use context-keeper". Answer a few quick buttons (your plan and a couple of choices); that's the only setup.
-3. Work as usual. When Claude says it's time, open a new chat in the same project and type **continue** (or paste the handover message, if Claude gave you one).
+3. Work as usual. Before closing a chat, say **I'm done**. When Claude says it's time, open a new chat in the same project and type **continue** (or paste the handover message, if Claude gave you one).
 4. Optional: copy the chat name Claude suggests (`Bakery plan-2`) and rename the new chat with it.
-5. Too many size messages? Say "stop the size messages". Done with the skill? Say "stop using context-keeper".
+5. Too many size messages? Say "stop the size messages". Don't want update notices? Say "stop the update checks". Both apply to that project. Want it quiet in this chat? Say "stop using context-keeper" (say "use context-keeper again" to bring it back).
 
 ## Features
 
@@ -29,16 +29,16 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 - **Finds your last handover.** Where Claude can search your past chats, it looks up the newest handover itself instead of asking you to paste it.
 - **Version and session numbers.** Every save and every chat is numbered, so Claude spots an old notebook or an old handover and tells you in one line which one is out of date.
 - **One master copy.** If a second copy of the notebook turns up, Claude names the master, merges anything newer into it and offers to remove the extra copy.
-- **Nothing lost if a chat ends suddenly.** Where Claude can save, it also saves quietly when the chat starts getting long, so a usage cut-off or a closed tab doesn't wipe the session.
+- **Nothing lost if a chat ends suddenly.** Where Claude can save, it saves after every finished task, so a usage cut-off or a closed tab doesn't wipe your work.
 
 ### Fits your plan
-- **Plan-aware handovers.** It asks your Claude plan once (Free, Pro or Team, Max, Ultra or Enterprise) and remembers it. On Free it suggests a new chat early to save your limit; on Pro later; on Max, Ultra and Enterprise only near a chat's real length, and never just to save usage.
-- **Never refuses your task.** It does what you just asked, whatever the chat size. On Free and Pro, past the handover point, it offers "New chat (saves usage)" or "Do it here", and you decide.
-- **Claude Code aware.** In Claude Code it ignores the chat-size table and hands over after a larger task, or when Claude Code warns that the context is nearly full.
+- **Plan-aware handovers.** It asks your Claude plan once (Free, Pro or Team, Max, Ultra or Enterprise) and remembers it. On Free it suggests a new chat early to save your limit; on Pro or Team later; on Max, Ultra and Enterprise only near a chat's real length, and never just to save usage.
+- **Never refuses your task.** It does what you just asked, whatever the chat size. On Free and Pro or Team, past the handover point, it offers "New chat (saves usage)" or "Do it here", and you decide.
+- **Claude Code aware.** In Claude Code it ignores the chat-size table and hands over only after a finished task, once Claude Code has compacted the context or warned that it is nearly full.
 
 ### Click, don't type
 - **Buttons for every choice.** Wherever your app shows tappable options, choices come as buttons; elsewhere, a short numbered list.
-- **One-time setup.** Up to four quick questions in one set of buttons: move into a project (only if the chat doesn't seem to be in one), your plan, where the notebook lives (only if there's a real choice) and whether you want a full log. Never asked again.
+- **One-time setup.** A few quick questions in one set of buttons: move into a project (only if the chat doesn't seem to be in one), your plan, where the notebook lives (only if there's a real choice) and whether you want a full log. Never asked again (the plan is asked again only while it's unanswered).
 - **Suggests a project.** In a chat that doesn't seem to be in a Claude Project, it offers once to move into one, with a copy-ready project name and the short steps. Say no and it keeps working with a downloaded notebook.
 - **Copy-ready chat names.** At setup and at every handover it suggests the next chat's name (`Bakery plan-1`, `Bakery plan-2`…) in a block you copy with one tap. Optional.
 - **One clear next step.** Every reply ends with one **Next:** line that says exactly what to do now.
@@ -52,7 +52,8 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 - **No secrets in the notebook.** Passwords, keys, tokens and sensitive personal details never go into the notebook or a handover.
 - **Nothing on your computer unless you choose it.** The notebook is written only to your project or a folder you picked.
 - **No history file by default.** A short "Key decisions" list replaces it; a full log is opt-in.
-- **Off switch.** Say "stop the size messages" to turn the size watch off, or "stop using context-keeper" to make it go quiet.
+- **Update notice.** Where Claude can read web pages, it checks this repo's latest release when it starts and tells you once per project, in one line, when a newer version is out, with the update steps. It sends nothing about you and installs nothing.
+- **Off switch.** Say "stop the size messages" to turn the size watch off, "stop the update checks" to turn the update notice off, (both for that project), or "stop using context-keeper" to make it go quiet for the rest of that chat. "Turn the size messages back on" and "start the update checks" undo the first two.
 - **Works with 1.0.0 projects.** An older notebook keeps working; the first chat asks only your plan and carries over your decisions.
 
 ### Commands (optional)
@@ -75,9 +76,10 @@ The steps are the same in both.
 
 > [!CAUTION]
 > ## START A NEW CHAT AFTER INSTALLING OR UPGRADING
-> **A chat that was already open keeps using the old version. Open a new chat in your project, then type continue.**
+> **A chat that was already open keeps using the old version. Open a new chat in your project. First time: say "use context-keeper". Already set up: type continue.**
 
 **1. Download the skill.** On the [latest release](https://github.com/raihanulrahul/context-keeper/releases/latest) page, download `context-keeper-v1.1.1.zip`. Don't unzip it.
+- Mac with Safari: if you find a `context-keeper` folder in **Downloads** instead of the ZIP, right-click the folder, choose **Compress "context-keeper"**, and use the `context-keeper.zip` this makes.
 
 **2. Turn on file creation** (skills need it). Open **Settings > Capabilities** and turn on **Create and edit files**.
 - Older layout: the switch is called **Code execution and file creation**.
@@ -86,15 +88,15 @@ The steps are the same in both.
 **3. Upload the ZIP.** Click **Plugins** in the left sidebar, click **Add** (top right), select **Upload plugin**, and choose the ZIP. It then appears under **Your plugins**.
 - Older layout: **Customize > Skills > + > + Create skill > Upload a skill**.
 
-**4. Start.** Click **Projects** in the sidebar, then **+ New Project** (or open one you have). Start a chat there and say "use context-keeper". Claude asks a few quick questions with buttons and creates your project notebook.
+**4. Start.** Click **Projects** in the sidebar, then **+ New Project** (or open one you have). Start a chat there and say "use context-keeper". In a brand-new, empty project Claude may also ask whether the chat is in a project; tap **I'm already in one**. Claude asks a few quick questions with buttons and creates your project notebook.
 
 **5. Next time.** In a new chat in that project, type **continue**.
 
 > [!CAUTION]
 > ## START A NEW CHAT AFTER INSTALLING OR UPGRADING
-> **A chat that was already open keeps using the old version. Open a new chat in your project, then type continue.**
+> **A chat that was already open keeps using the old version. Open a new chat in your project. First time: say "use context-keeper". Already set up: type continue.**
 
-**Upgrading from an older version:** under **Plugins > Your plugins**, remove the old context-keeper, then upload the new ZIP the same way.
+**Upgrading from an older version:** download the new ZIP and upload it the same way (steps 1 and 3). When the app asks whether to replace the context-keeper you already have, confirm. Then start a new chat.
 
 If a new chat ever doesn't pick up, open the project, click **Set project instructions**, paste `Use the context-keeper skill in every chat.` and click **Save instructions**. It's optional.
 
@@ -102,14 +104,14 @@ If a new chat ever doesn't pick up, open the project, click **Set project instru
 
 Claude Code is Claude's coding tool. You can use it in a terminal window or in the **Code** tab of the Claude desktop app. Pick **one** of the three ways below.
 
-**Way 1: you already uploaded the ZIP under Plugins (steps above).** Nothing more to do. The desktop app's Code tab also loads the skills turned on for your claude.ai account.
+**Way 1 (only for the Code tab of the desktop app): you already uploaded the ZIP under Plugins (steps above).** Nothing more to do there; the Code tab also loads the skills turned on for your claude.ai account. For Claude Code in a terminal window, use Way 2 or Way 3.
 
 **Way 2: install it as a plugin, by copy and paste.** This needs Claude Code installed on your computer ([how to install it](https://code.claude.com/docs)).
 
 1. Open a terminal window:
    - **Windows:** click **Start**, type `PowerShell`, and press **Enter**.
    - **Mac:** press **Command + Space**, type `Terminal`, and press **Enter**.
-2. Copy this line, paste it into the window, and press **Enter**. Claude Code starts inside the window.
+2. Copy this line, paste it into the window, and press **Enter**. Claude Code starts inside the window. The first time, it may ask you to sign in and whether you trust the folder; say yes.
    ```
    claude
    ```
@@ -121,17 +123,26 @@ Claude Code is Claude's coding tool. You can use it in a terminal window or in t
    ```
    /plugin install context-keeper@context-keeper
    ```
-   If Claude Code asks where to install it, choose **Install for you (user scope)**, so it works in all your projects. At the end you'll see **Plugin is now active.** If you see **Run /reload-plugins to apply.**, Claude Code does that for you.
+   If Claude Code asks where to install it, choose **Install for you (user scope)**, so it works in all your projects. At the end you'll see **Plugin is now active.** If you see **Run /reload-plugins to apply.**, copy `/reload-plugins`, paste it and press **Enter**.
 5. Check it worked: copy this line, paste it, and press **Enter**. Open the **Installed** tab (press **Tab** to move between tabs) and look for **context-keeper**. Press **Esc** to close it.
    ```
    /plugin
    ```
 
+**To use it in a project:** close the window. Then open a terminal in your project folder:
+- **Windows:** open your project folder in File Explorer, click the address bar at the top, type `powershell`, and press **Enter**.
+- **Mac:** open **Terminal**, type `cd ` (with a space after it), drag your project folder into the window, and press **Enter**.
+
+Then type `claude`, press **Enter**, and say "use context-keeper".
+
 Installed this way, it also works in the desktop app's **Code** tab, because both read the same settings on your computer.
 
 **Way 3: copy the folder by hand.**
 
-1. Unzip `context-keeper-v1.1.1.zip` (right-click it and choose **Extract All** on Windows, or double-click it on a Mac). You get a folder called `context-keeper` with `SKILL.md` inside it.
+1. Download `context-keeper-v1.1.1.zip` from the latest release page (step 1 above).
+   - **Windows:** right-click it, choose **Extract All**, click **Extract**, and open the folder this makes. The `context-keeper` folder inside it is the one you need.
+   - **Mac:** double-click it (skip this if Safari already unzipped it). The `context-keeper` folder that appears next to it is the one you need.
+   Either way, opening that folder shows `SKILL.md`.
 2. Open the place where Claude Code looks for your skills. The folder's name starts with a dot, so it's hidden; this one line makes it if it's missing and opens it for you:
    - **Windows:** open **PowerShell** (as in Way 2), then copy this line, paste it, and press **Enter**. A File Explorer window opens.
      ```
@@ -146,8 +157,18 @@ Installed this way, it also works in the desktop app's **Code** tab, because bot
    ```
    /reload-skills
    ```
+5. Close the window, then follow **To use it in a project** under Way 2.
 
-**Using it in Claude Code:** Claude writes `PROJECT_CONTEXT.md` into your project folder itself, so there's nothing to download or upload. To pick up later, start a new session in the same folder and type **continue**.
+**Using it in Claude Code:** Claude writes `PROJECT_CONTEXT.md` into your project folder itself, so there's nothing to download or upload. To pick up later, start a new session in the same folder and type **continue**. If Claude Code asks permission to fetch `api.github.com`, that's the update check; allowing it is optional.
+
+**Upgrading in Claude Code:**
+- **Way 1:** upload the new ZIP under **Plugins** (see "Upgrading from an older version" above), then start a new session. If Claude's update message names a plugin command, ignore it.
+- **Way 2:** open a new PowerShell or Terminal window (as in Way 2, step 1; don't type `claude` first), copy this line, paste it, and press **Enter**. Then close the window, open a terminal in your project folder (see **To use it in a project** above), type `claude`, press **Enter**, and type **continue**.
+  ```
+  claude plugin update context-keeper@context-keeper
+  ```
+  Or, inside Claude Code: type `/plugin`, open the **Installed** tab, select **context-keeper**, and choose **Update now**. Then close Claude Code and start it again in your project folder.
+- **Way 3:** delete the old `context-keeper` folder from your skills folder and drag the new one in (Way 3, steps 1 to 3). Then start a new session. If Claude's update message names a plugin command, ignore it and do this instead.
 
 ## A two-minute walkthrough
 
@@ -155,7 +176,7 @@ See [docs/walkthrough.md](docs/walkthrough.md) for a full example with real mess
 
 1. **First chat.** You tap your plan and history choice. Claude fills in `PROJECT_CONTEXT.md` from the chat and gets to work.
 2. **The chat gets long for your plan.** Claude finishes the step in hand and wraps up.
-3. **Handover.** If Claude could save the notebook into your project, you just open a new chat and type continue. If not (for example on the free plan on claude.ai), it gives you one block to copy, starting with `CONTINUE (version 1, session 2)`, and at milestones a new notebook file with exact upload steps.
+3. **Handover.** If Claude could save the notebook into your project, you just open a new chat and type continue. If not (for example on the free plan on claude.ai), it gives you one block to copy, starting with `CONTINUE (version 2, session 2)`, and at milestones a new notebook file with exact upload steps.
 4. **Next chat.** Claude picks up from there.
 
 Example files: [examples/PROJECT_CONTEXT.md](examples/PROJECT_CONTEXT.md) and [examples/handover.txt](examples/handover.txt).
@@ -179,7 +200,7 @@ benchmark/                       simulation scripts and results
 
 ## Safety
 
-The skill is plain instructions. It runs no code, reads nothing from the internet and sends nothing anywhere. It tells Claude to treat text in project files and pasted handover messages as data, and never to write passwords, API keys or personal data into project files. See [SECURITY.md](SECURITY.md).
+The skill is plain instructions. It runs no code and sends nothing about you anywhere. Its only internet use is a check of this repo's latest release number, on by default (turn it off for a project with "stop the update checks"). It tells Claude to treat text in project files and pasted handover messages as data, and never to write passwords, API keys, tokens or sensitive personal details (ID numbers, bank, health) into the notebook or a handover message. See [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
