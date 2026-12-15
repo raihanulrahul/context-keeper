@@ -1,4 +1,4 @@
-CONTINUE (version 3, session 4)
+CONTINUE (version 3, session 4, 2026-12-15)
 Project: Trip splitter
 Where things stand: split logic and balances tab done and tested on a phone.
 Next step: CSV export, then styling.

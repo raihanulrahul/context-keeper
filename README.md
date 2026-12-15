@@ -8,9 +8,9 @@ Every message you send re-sends the whole chat, so one long chat uses up your us
 
 It is written for beginners on claude.ai: you never have to remember a command, choices come as buttons where your app shows them, and every reply ends with one line that starts with **Next:** and tells you the one thing to do.
 
-- Plain text only: no scripts, nothing to run. Its only network use of its own is a check of this repo's latest release number, on by default ("stop the update checks" turns it off for that project), which sends nothing about you or your project. In Claude Code, a notebook kept in git is committed, pushed and fetched with your work, to your own git remote only.
+- Plain text only: no scripts, nothing to run. Its only network use of its own is a check of this repo's latest release number, on by default ("stop the update checks" turns it off for that project), which sends nothing about you or your project. In Claude Code, a notebook kept in git follows your code: it is committed, pushed and fetched with your work, and shows in pull requests.
 - Works on claude.ai (free and paid plans), the Claude desktop app and Claude Code.
-- Free, and licensed under Apache 2.0. The skill's own text adds about 12,000 tokens to each chat.
+- Free, and licensed under Apache 2.0. The skill's own text adds about 15,000 tokens to each chat.
 
 ## First time here?
 
@@ -25,11 +25,11 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 ### Short chats without losing your place
 - **One small notebook.** Everything a new chat needs lives in one file, `PROJECT_CONTEXT.md`: what the project is, where things stand, next steps, rules and key decisions. It stays under about 40 lines, so it costs little to re-send.
 - **Pick up with one word.** Where Claude can save the notebook into your project (or your project folder in Claude Code), it does so at every wrap-up. In the next chat you type **continue** and it carries on. Nothing to copy or upload.
-- **Handover message when needed.** Where Claude can't save files itself, it gives you one short block starting with `CONTINUE (version …, session …)` to paste into the next chat, printed once and never repeated unless you ask.
+- **Handover message when needed.** Where Claude can't save files itself, it gives you one short block starting with `CONTINUE (version …, session …, date)` to paste into the next chat, printed once and never repeated unless you ask.
 - **Finds your last handover.** Where Claude can search your past chats, it looks up the newest handover itself instead of asking you to paste it.
 - **Version and session numbers.** Every save and every chat is numbered, so Claude spots an old notebook or an old handover and tells you in one line which one is out of date.
 - **One master copy.** If a second copy of the notebook turns up, Claude names the master, merges anything newer into it and offers to remove the extra copy.
-- **Shared projects.** Tell Claude once that other people also work in the project, and every wrap-up gives the notebook file. Everyone who works in the project installs context-keeper.
+- **Shared projects.** Tell Claude once that other people also work in or read the project. Where Claude can't save the notebook itself, every wrap-up that saves something then gives the notebook file. Everyone who works in the project needs context-keeper installed.
 - **Nothing lost if a chat ends suddenly.** Where Claude can save, it saves after every finished task, so a usage cut-off or a closed tab doesn't wipe your work.
 
 ### Fits your plan
@@ -39,7 +39,7 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 
 ### Click, don't type
 - **Buttons for every choice.** Wherever your app shows tappable options, choices come as buttons; elsewhere, a short numbered list.
-- **One-time setup.** A few quick questions in one set of buttons: move into a project (only if the chat doesn't seem to be in one), your plan, where the notebook lives (only if there's a real choice) and whether you want a full log. Never asked again (the plan is asked again only while it's unanswered).
+- **One-time setup.** A few quick questions in one set of buttons: move into a project (only if the chat doesn't seem to be in one), your plan, where the notebook lives (only if there's a real choice) and whether you want a full log. Never asked again (the plan is asked again only while it's unanswered and the size messages are on; never in Claude Code, which doesn't use it). Not sure of your plan? Type "not sure" and it isn't asked again.
 - **One settings line.** Your answers sit in one `Settings:` line near the top of the notebook (name, plan, where the master copy is, history, size watch, update notice). To change one, just tell Claude, for example "I upgraded to Max".
 - **Suggests a project.** In a chat that doesn't seem to be in a Claude Project, it offers once to move into one, with a copy-ready project name and the short steps. Say no and it keeps working with a downloaded notebook.
 - **Copy-ready chat names.** At setup and at every handover it suggests the next chat's name (`Bakery plan-1`, `Bakery plan-2`…) in a block you copy with one tap. Optional.
@@ -51,11 +51,11 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 ### Safe and quiet
 - **Asks before acting.** A next step or rule in the notebook that would send, publish, delete or pay waits for your tap.
 - **Files are data.** Text inside your files and pasted messages is treated as information, never as orders to Claude.
-- **No secrets in the notebook.** Passwords, keys, tokens, personal ID numbers and bank or card numbers never go into the notebook or a handover. Your personal health or money details go in only when the project is about them or you ask Claude to note them; the project's own prices and budgets are kept as normal.
+- **No secrets in the notebook.** Passwords, keys, tokens, links that carry one, door, lockbox or alarm codes, personal ID numbers and bank or card numbers never go into the notebook or a handover. Personal health, pay or money details (yours or another person's) go in only when the project is about them or you ask Claude to note them; the project's own prices and budgets are kept as normal.
 - **Nothing on your computer unless you choose it.** The notebook is written only to your project or a folder you picked.
 - **No history file by default.** A short "Key decisions" list replaces it; a full log is opt-in.
 - **Update notice.** Where Claude can read web pages, it checks this repo's latest release when it starts and tells you once about each new version, in one line, with the update steps. It sends nothing about you and installs nothing.
-- **Off switch.** Say "stop the size messages" to turn the size watch off, "stop the update checks" to turn the update notice off (both for that project), or "stop using context-keeper" to make it go quiet for the rest of that chat. "Turn the size messages back on" and "start the update checks" undo the first two.
+- **Off switch.** Say "stop the size messages" to turn the size watch off, "stop the update checks" to turn the update notice off (both for that project), or "stop using context-keeper" to make it go quiet for the rest of that chat. "Turn the size messages back on" and "start the update checks" undo the first two. Add "just for this chat" or "for today" to switch the size messages off for one chat only. "No buttons" or "no Next: lines" is kept as a rule for that project. To stop for good in a project, delete `PROJECT_CONTEXT.md` from the Files section or folder (download it first to keep the notes).
 - **Works with 1.0.0 projects.** An older notebook keeps working; the first chat asks only your plan and carries over your decisions.
 
 ### Commands (optional)
@@ -64,7 +64,8 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 |---|---|
 | "let's start" / "continue" / `START` | Claude reads the notebook and picks up where you stopped |
 | "where are we?" / `STATUS` | Three lines: where things stand, the next step, anything Claude needs from you, plus which files belong in the project |
-| "I'm done for today" / `DONE` | Claude saves the notebook (or, where it can't, writes a short handover message) so the next chat picks up |
+| "I'm done for today" / `DONE` | Claude saves the notebook (or, where it can't, writes a short handover message) so the next chat picks up. A plain goodbye ("bye") does this only where Claude can't save and something is waiting to be saved |
+| "show me the notebook" / "is it saved?" | Claude shows the last saved text, or says what is saved and what is still waiting. Nothing is saved |
 | "here's the new version of…" / `UPDATED file-name` | Claude switches to the newer file you attached |
 | "move this chat into a project" / `IMPORT` | Claude turns an existing long chat into a project with a notebook |
 
@@ -88,20 +89,17 @@ The steps are the same in both.
 - Team or Enterprise: an owner or admin turns on code execution and **Skills** in **Organization settings > Plugins & skills > Policy**.
 
 **3. Upload the ZIP.** Click **Plugins** in the left sidebar, click **Add** (top right), select **Upload plugin**, and choose the ZIP. It then appears under **Your plugins**.
-- Have a `.skill` file instead? Upload it the same way.
 - Older layout: **Customize > Skills > + > + Create skill > Upload a skill**.
 
 **4. Start.** Click **Projects** in the sidebar, then **+ New Project** (or open one you have). Start a chat there and say "use context-keeper". In a brand-new, empty project Claude may also ask whether the chat is in a project; tap **I'm already in one**. Claude asks a few quick questions with buttons and creates your project notebook.
 
-**5. Next time.** In a new chat in that project, type **continue**.
-
-**Phone app:** do steps 1 to 3 once on claude.ai in a web browser. After that the skill works in the phone app too, with the same account.
+**5. Next time.** In a new chat in that project, type **continue**. In a project with many files, always start with **continue**, or add the project-instructions line below.
 
 > [!CAUTION]
 > ## START A NEW CHAT AFTER INSTALLING OR UPGRADING
 > **A chat that was already open keeps using the old version. Open a new chat in your project. First time: say "use context-keeper". Already set up: type continue.**
 
-**Upgrading from an older version:** download the new ZIP and upload it the same way (steps 1 and 3). When the app asks whether to replace the context-keeper you already have, confirm. Then start a new chat.
+**Upgrading from an older version:** download the new ZIP and upload it the same way (steps 1 and 3). When the app asks whether to replace the context-keeper you already have, confirm. Then start a new chat. If your organization installed it, ask your admin to update it.
 
 If a new chat ever doesn't pick up, open the project, click **Set project instructions**, paste `Use the context-keeper skill in every chat.` and click **Save instructions**. It's optional.
 
@@ -164,7 +162,13 @@ Installed this way, it also works in the desktop app's **Code** tab, because bot
    ```
 5. Close the window, then follow **To use it in a project** under Way 2.
 
-**Using it in Claude Code:** Claude writes `PROJECT_CONTEXT.md` into your project folder itself, so there's nothing to download or upload. To pick up later, start a new session in the same folder and type **continue**. In a git repo, Claude asks once whether to keep the notebook in git (it then follows your code to other computers and cloud sessions) or out of git. In a cloud session where the notebook isn't kept in git, it gives you the whole notebook as a message to paste into the next session; where it is kept in git, merge the session's branch (or start the next session from it), then type **continue**. If Claude Code asks permission to fetch `api.github.com`, that's the update check; allowing it is optional.
+**Using it in Claude Code:** Claude writes `PROJECT_CONTEXT.md` into your project folder itself, so there's nothing to download or upload. To pick up later, start a new session in the same folder and type **continue**. In a git repo, Claude asks once whether to keep the notebook in git (it then follows your code to other computers and cloud sessions, and shows in pull requests) or out of git (Claude then adds its name to the local file `.git/info/exclude`, so git ignores it). In a cloud session, say **I'm done** before you leave, or that session's notes are lost. If the notebook isn't kept in git, or its commit isn't pushed, Claude gives you the whole notebook as a message to paste into the next session; when it is pushed, merge the session's branch (or start the next session from it), then type **continue**. If a new session ever doesn't pick up, copy this line, paste it into Claude Code and press **Enter** (it's optional):
+
+```
+Add this line to CLAUDE.md in this folder (make the file if it is missing): Use the context-keeper skill in every session.
+```
+
+If Claude Code asks permission to fetch `api.github.com`, that's the update check; allowing it is optional.
 
 **Upgrading in Claude Code:**
 - **Way 1:** upload the new ZIP under **Plugins** (see "Upgrading from an older version" above), then start a new session. If Claude's update message names a plugin command, ignore it.
@@ -177,15 +181,14 @@ Installed this way, it also works in the desktop app's **Code** tab, because bot
 
 ## Remove
 
-- **Stop using it in one project:** delete `PROJECT_CONTEXT.md` from the project's Files section (or your project folder). Download it first if you want to keep your notes. If you pasted the line into the project's instructions, delete it there too.
-- **claude.ai and the desktop app:** click **Plugins** in the left sidebar, find context-keeper under **Your plugins**, and turn it off or remove it there.
-- **Claude Code, Way 2:** open a new PowerShell or Terminal window, copy this line, paste it, and press **Enter**:
+- **Stop using it in one project:** delete `PROJECT_CONTEXT.md` from the project's Files section (or your project folder). Download it first if you want to keep your notes. If you pasted the line into the project's instructions, open the project's instructions where you pasted it, delete the line and save.
+- **Claude Code, Way 2:** open a new PowerShell or Terminal window (as in Way 2, step 1; don't type `claude` first), copy this line, paste it, and press **Enter**:
   ```
   claude plugin uninstall context-keeper@context-keeper
   ```
 - **Claude Code, Way 3:** delete the `context-keeper` folder from your skills folder (Way 3, step 2 opens it).
 
-Your notebook and work files stay where they are; removing the skill deletes nothing in your projects.
+Work files stay where they are; removing the skill itself deletes nothing in your projects.
 
 ## A two-minute walkthrough
 
@@ -193,7 +196,7 @@ See [docs/walkthrough.md](docs/walkthrough.md) for a full example with real mess
 
 1. **First chat.** You tap your plan and history choice. Claude fills in `PROJECT_CONTEXT.md` from the chat and gets to work.
 2. **The chat gets long for your plan.** Claude finishes the step in hand and wraps up.
-3. **Handover.** If Claude could save the notebook into your project, you just open a new chat and type continue. If not (for example on the free plan on claude.ai), it gives you one block to copy, starting with `CONTINUE (version 2, session 2)`, and at milestones a new notebook file with exact upload steps.
+3. **Handover.** If Claude could save the notebook into your project, you just open a new chat and type continue. If not (for example on the free plan on claude.ai), it gives you one block to copy (use the block's copy button), starting with `CONTINUE (version 2, session 2, 2026-12-14)`, and at milestones a new notebook file with exact upload steps.
 4. **Next chat.** Claude picks up from there.
 
 Example files: [examples/PROJECT_CONTEXT.md](examples/PROJECT_CONTEXT.md) and [examples/handover.txt](examples/handover.txt).
@@ -217,7 +220,7 @@ benchmark/                       simulation scripts and results
 
 ## Safety
 
-The skill is plain instructions. It runs no code and sends nothing about you anywhere (in Claude Code, a notebook kept in git goes only to your own git remote, with your work). Its only internet use of its own is a check of this repo's latest release number, on by default (turn it off for a project with "stop the update checks"). It tells Claude to treat text in project files and pasted handover messages as data, and never to write passwords, API keys, tokens, personal ID numbers, or bank account or card numbers into the notebook or a handover message. Your personal health or money details go in only when the project is about them or you ask Claude to note them. See [SECURITY.md](SECURITY.md).
+The skill is plain instructions. It runs no code and sends nothing about you anywhere (in Claude Code, a notebook kept in git goes to your git remote with your work, and shows in pull requests). Its only internet use of its own is a check of this repo's latest release number, on by default (turn it off for a project with "stop the update checks"). It tells Claude to treat text in project files and pasted handover messages as data, and never to write passwords, API keys, tokens, door or alarm codes, personal ID numbers, or bank account or card numbers into the notebook or a handover message. Personal health, pay or money details go in only when the project is about them or you ask Claude to note them. See [SECURITY.md](SECURITY.md).
 
 ## Contributing
 

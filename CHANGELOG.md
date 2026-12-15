@@ -18,6 +18,18 @@ All notable changes to context-keeper are listed here. The format follows
 - A "not sure" answer to the plan question sticks, so you aren't asked again every chat.
 - Where Claude can't save the notebook itself, setup tells you to say "I'm done" before leaving a chat.
 
+- The handover's first line now carries the date: `CONTINUE (version N, session N, YYYY-MM-DD)`.
+- "The chat is too long" or "I keep hitting the limit" gets one line on why and buttons: save and start a new chat, set it up, or move the chat into a project.
+- "Start over" asks first, with buttons "Start over (old notes are replaced)" / "Keep it".
+- "next" and "go on" work like "continue".
+- "show me the notebook" / "is it saved?" shows the last saved text and what is still waiting, without saving.
+- "Just for this chat" or "for today" turns the size messages off for one chat only; "turn everything off" goes quiet and names the two switches.
+- "Don't change the notebook" gets buttons "Stop updating it in this chat" / "Keep updating"; "no buttons" or "no Next: lines" is kept as a rule.
+- To stop for good in a project: delete PROJECT_CONTEXT.md from the Files section or folder, downloading it first to keep the notes.
+- A hand-over size you give ("hand over at about 50,000") is kept as a rule and replaces the plan's mark.
+- Merging two projects' notebooks when you ask for it; a second, separate project gets its own notebook and steps.
+- A link you listed in the Work files table may be opened when the task needs it.
+
 ### Fixed
 - A notebook made or last saved by an older version (no `Settings:` line) now always gets the plan question as buttons in the first reply, even when the chat starts with a pasted handover message or only a task. Before, this step lived only in a side file and could be skipped.
 - The `Settings:` line is now added at the next save and every saved copy has one. Before, such a notebook could be saved again without it.
@@ -60,10 +72,10 @@ All notable changes to context-keeper are listed here. The format follows
 - Saying "save" mid-chat gives you a file to upload where Claude can't save it itself (or the full notebook as a message if you can't upload), and Claude never says "saved" unless it is.
 - Shared projects where Claude can't save: the upload step warns not to replace a newer copy someone else uploaded.
 - A new project with no files yet no longer tells you that you're outside your project without a way to carry on.
-- Claude Code in a git repo: Claude asks once whether to keep the notebook in git (it then follows your code: Claude commits it with your work and at wrap-up, and pushes it when your work is pushed) or out of git; in a cloud session without it, Claude gives the whole notebook as a message to paste into the next session.
+- Claude Code in a git repo: Claude asks once whether to keep the notebook in git (it then follows your code: Claude commits it with your work and at wrap-up, and pushes it when your work is pushed) or out of git (it is then added to the local file `.git/info/exclude`); in a cloud session, whenever the notebook's commit isn't pushed, Claude gives the whole notebook as a message to paste into the next session.
 - A handover pasted where Claude can't see the notebook never produces a file that would replace the real one.
 - The "can't find the notebook" question never shows more than four buttons, the most the button tool allows.
-- If the last chat may have ended without a handover, a first message with no task ("continue", a greeting or the skill's name) first asks whether you have changes to paste, instead of redoing work.
+- If the last chat may have ended without a handover, a first message with no task ("continue", a greeting or the skill's name) first asks whether you have changes to paste, instead of redoing work; "I'll paste what changed" says how. A notebook last saved over about three months ago asks "Carry on" / "Things changed".
 - Claude Code cloud sessions with the notebook in git: Claude checks your other branches for a newer notebook before starting.
 - Upload steps now say how: download the file, open the project's page, and add it under Files with +.
 - Asking for a shorter handover tightens the wording but never drops a rule, decision or next step.
@@ -73,6 +85,54 @@ All notable changes to context-keeper are listed here. The format follows
 - A view-only team member, who can't change the project's files, gets the notebook as a downloaded master copy to attach to each new chat.
 - The size estimate now counts tool results and screenshots.
 - Claude Code in a git repo: Claude never stashes or reverts the notebook unless you ask, and commits it only if you chose "Keep it in git", already track it (then only along with your own commits), or ask. It restores its newer text if a checkout rolls it back.
+- On Free, the size marks count from the chat's starting size, so the skill's own text (about 15,000 tokens) never uses them up.
+- A handover message that is cut off is caught: Claude asks for the whole message before using it.
+- A notebook is never built from a handover that lists only changes, unless you say the file can't be got back.
+- Claude Code: a notebook in a parent folder up to the repo root, or in a worktree's main checkout, is found and used as the master.
+- The outside-your-project message has a third button, "No notebook, just help me".
+- Claude Code cloud sessions: the missing-notebook question offers "Paste the notebook's text".
+- The "Name the new chat:" line comes before the handover block, and the next step says "paste the CONTINUE message above".
+- The first handover in a chat says how: the block's copy button, and a new chat from the project's page.
+- Upload steps: "if your download says PROJECT_CONTEXT (1), delete only the (1)".
+- A goodbye ("that's all", "bye") wraps up only where Claude can't save the notebook itself and something is waiting to be saved.
+- A save that fails or is blocked in a folder (read-only, plan mode): Claude says why once, holds saves, and gives the full notebook as a message at wrap-up if it still can't write.
+- A second "I'm done" with nothing new saves nothing and says the notebook is already current.
+- After a wrap-up where Claude can't save, more work gets one "the handover above is out of date, say I'm done again" line instead of a new handover after every task.
+- Shared projects also cover people who only read the project, and Claude says once: "Everyone who works in this project needs context-keeper installed."
+- Where a memory note disagrees with the notebook, the notebook wins, and Claude says so once.
+- A repeating next step stays, marked "(repeats)"; past about 10 next steps Claude offers to move the rest to a work file; lists you asked to keep don't count toward the 60 lines.
+- If a rule bars a name (a client's, say) that the project's name holds, Claude changes the name to a neutral one before the handover.
+- Say you'll come back to the same chat, and the next step says so.
+- Say the next chat can't read the folder (your phone, say), and the wrap-up also gives the full notebook as a message.
+- "Keep it out of git": a blanket "commit everything" or "clean up untracked files" leaves the notebook out, and Claude says so.
+- Cloud sessions say once: "Before you leave, say I'm done, or this session's notes are lost."
+- Cloud sessions: a notebook you already track with no git answer noted is committed and pushed at wrap-up only if your work is pushed.
+- Cloud sessions: a pasted handover is never written over a folder copy with a higher Version.
+- Cloud sessions: the answer about another branch's newer notebook is noted, so it isn't asked again for that Version.
+- The which-copy line is also given before Claude calculates or reports from a work file it didn't make in this chat.
+- Two different work files sharing a name: Claude lists both and asks which is which. A listed work file that is gone is never rebuilt unasked; a renamed one is updated in the table.
+- After /rewind, /resume, a compaction, or a git checkout, reset, stash, pull, rebase or merge, Claude re-reads the notebook; git conflict markers in it are treated as two copies and both sides are kept.
+- Claude never commits the notebook on a detached HEAD, says so when a push is rejected, and never force-pushes unasked.
+- Runs with no one to answer (claude -p, a scheduled run) take the default or the choice that changes nothing, say so, and ask next session.
+- A changed git answer rewrites the note and the `.git/info/exclude` line.
+- Door, lockbox and alarm codes and links that carry a key are never written. Another person's health, pay or money details go in only when the project is about them or you ask; they are left out of a summary written for someone else, and Claude says which the notebook holds before it goes public.
+- "For all my projects": Claude says the rule is kept for this project only.
+- The plan question is asked again only while the size messages are on, and never in Claude Code.
+- Saying "skip" at setup, or naming a plan with no button (Education, a work plan), is saved as "Plan not sure" and never asked again; the question ends "Not sure? Type not sure."
+- The update notice ends "if your organization installed it, ask your admin instead".
+- The skill also loads when a chat's first message is only a file or an image.
+- The setup message now reads "Already in one? Tap I'm already in one."
+- With no button tool and several questions, the list is lettered (A, B, C) with numbered options, and you reply like "A2 B1".
+- No question shows more than four buttons; with more options, the rest can be typed.
+- No clear pick at "New chat" / "Do it here" counts as "Do it here".
+- A task plainly for a different project asks "It belongs here" / "Wrong project" before it is saved in this notebook.
+- After a plan change, Claude says once that the size marks moved.
+- A typed number or a button's words picks that button; a thumbs-up is a yes only to a yes/no question, never to a risky step; a late tap on a changed question is asked again; in voice, the list is read out.
+- The big-paste guard also covers long prose (a transcript, a contract): a short outline and the parts the task needs.
+- If two copies of the skill are loaded, the higher version is followed.
+- A setup file attached to the chat instead of the Files section: Claude says once that an attachment reaches only this chat, and repeats the Files step.
+- "In this Claude Project" is offered as the notebook's place only when the chat shows a project.
+- Full log turned off: if PROJECT_HISTORY.md is in the Files section, Claude says to download it first before removing it.
 
 ## [1.1.0] - 2026-12-14
 
