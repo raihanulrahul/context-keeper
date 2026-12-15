@@ -57,10 +57,11 @@ All notable changes to context-keeper are listed here. The format follows
 - A question about a setup choice ("what's the difference?") gets an answer and the buttons again, instead of being taken as a skip.
 - Work written only in the chat (a draft, a plan, results) is given as a file at the wrap-up when the next chat needs it.
 - Several tasks asked in one message are all finished before an automatic wrap-up.
-- Saying "save" mid-chat gives you a file to upload where Claude can't save it itself, and Claude never says "saved" unless it is.
+- Saying "save" mid-chat gives you a file to upload where Claude can't save it itself (or the full notebook as a message if you can't upload), and Claude never says "saved" unless it is.
 - Shared projects where Claude can't save: the upload step warns not to replace a newer copy someone else uploaded.
 - A new project with no files yet no longer tells you that you're outside your project without a way to carry on.
-- Claude Code cloud sessions: Claude asks once whether to commit the notebook with your work or give a handover each time, so it isn't lost when the session ends.
+- Claude Code cloud sessions: Claude asks once whether to commit the notebook with your work (then merge the branch before the next session) or give a full handover each time, so it isn't lost when the session ends.
+- Asking for a shorter handover tightens the wording but never drops a rule, decision or next step.
 - The start-of-chat check that finds the newest notebook copy (file, pasted or saved handover, past chats) is now one rule, and saving follows one rule: anything that changes what the notebook records is saved in that reply, or carried in the next handover.
 - Claude Code in a git repo: Claude never commits, stashes or reverts the notebook unless you ask, and restores its newer text if a checkout rolls it back.
 
