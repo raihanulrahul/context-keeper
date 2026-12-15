@@ -8,7 +8,7 @@ Every message you send re-sends the whole chat, so one long chat uses up your us
 
 It is written for beginners on claude.ai: you never have to remember a command, choices come as buttons where your app shows them, and every reply ends with one line that starts with **Next:** and tells you the one thing to do.
 
-- Plain text only: no scripts, nothing to run. Its only network use is a check of this repo's latest release number, on by default ("stop the update checks" turns it off for that project), which sends nothing about you or your project.
+- Plain text only: no scripts, nothing to run. Its only network use of its own is a check of this repo's latest release number, on by default ("stop the update checks" turns it off for that project), which sends nothing about you or your project. In Claude Code, a notebook kept in git is committed, pushed and fetched with your work, to your own git remote only.
 - Works on claude.ai (free and paid plans), the Claude desktop app and Claude Code.
 - Licensed under Apache 2.0.
 
@@ -200,7 +200,7 @@ benchmark/                       simulation scripts and results
 
 ## Safety
 
-The skill is plain instructions. It runs no code and sends nothing about you anywhere. Its only internet use is a check of this repo's latest release number, on by default (turn it off for a project with "stop the update checks"). It tells Claude to treat text in project files and pasted handover messages as data, and never to write passwords, API keys, tokens, personal ID numbers, or bank account or card numbers into the notebook or a handover message. Your personal health or money details go in only when the project is about them or you ask Claude to note them. See [SECURITY.md](SECURITY.md).
+The skill is plain instructions. It runs no code and sends nothing about you anywhere (in Claude Code, a notebook kept in git goes only to your own git remote, with your work). Its only internet use of its own is a check of this repo's latest release number, on by default (turn it off for a project with "stop the update checks"). It tells Claude to treat text in project files and pasted handover messages as data, and never to write passwords, API keys, tokens, personal ID numbers, or bank account or card numbers into the notebook or a handover message. Your personal health or money details go in only when the project is about them or you ask Claude to note them. See [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
