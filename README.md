@@ -16,7 +16,7 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 
 1. Upload the skill once (see Install below).
 2. Click **Projects** in the sidebar, open or create a project (**+ New Project**), start a chat and say "use context-keeper". Answer a few quick buttons (your plan and a couple of choices); that's the only setup.
-3. Work as usual. Before closing a chat, say **I'm done**. When Claude says it's time, open a new chat in the same project and type **continue** (or paste the handover message, if Claude gave you one).
+3. Work as usual. Before closing a chat, say **I'm done**. When Claude says it's time, open a new chat in the same project and paste the handover message if Claude gave you one; otherwise type **continue**.
 4. Optional: copy the chat name Claude suggests (`Bakery plan-2`) and rename the new chat with it.
 5. Too many size messages? Say "stop the size messages". Don't want update notices? Say "stop the update checks". Both apply to that project. Want it quiet in this chat? Say "stop using context-keeper" (say "use context-keeper again" to bring it back).
 
@@ -56,7 +56,7 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 - **No history file by default.** A short "Key decisions" list replaces it; a full log is opt-in.
 - **Update notice.** Where Claude can read web pages, it checks this repo's latest release when it starts and tells you once about each new version, in one line, with the update steps. It sends nothing about you and installs nothing.
 - **Off switch.** Say "stop the size messages" to turn the size watch off, "stop the update checks" to turn the update notice off (both for that project), or "stop using context-keeper" to make it go quiet for the rest of that chat. "Turn the size messages back on" and "start the update checks" undo the first two. Add "just for this chat" or "for today" to switch the size messages off for one chat only. "No buttons" or "no Next: lines" is kept as a rule for that project. To stop for good in a project, delete `PROJECT_CONTEXT.md` from the Files section or folder (download it first to keep the notes).
-- **Works with 1.0.0 projects.** An older notebook keeps working; the first chat asks only your plan and carries over your decisions.
+- **Works with 1.0.0 projects.** An older notebook keeps working; the first chat asks your plan (and, if the old notebook mentions a history file, whether to keep a full log) and carries over your decisions.
 
 ### Commands (optional)
 
@@ -64,7 +64,7 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 |---|---|
 | "let's start" / "continue" / `START` | Claude reads the notebook and picks up where you stopped |
 | "where are we?" / `STATUS` | Three lines: where things stand, the next step, anything Claude needs from you, plus which files belong in the project |
-| "I'm done for today" / `DONE` | Claude saves the notebook (or, where it can't, writes a short handover message) so the next chat picks up. A plain goodbye ("bye") does this only where Claude can't save and something is waiting to be saved |
+| "I'm done for today" / `DONE` | Claude saves the notebook (or, where it can't, writes a short handover message) so the next chat picks up. A plain goodbye ("bye") does this only where Claude can't save (or in a Claude Code cloud session) and something is waiting to be saved |
 | "show me the notebook" / "is it saved?" | Claude shows the last saved text, or says what is saved and what is still waiting. Nothing is saved |
 | "here's the new version of…" / `UPDATED file-name` | Claude switches to the newer file you attached |
 | "move this chat into a project" / `IMPORT` | Claude turns an existing long chat into a project with a notebook |
@@ -79,7 +79,7 @@ The steps are the same in both.
 
 > [!CAUTION]
 > ## START A NEW CHAT AFTER INSTALLING OR UPGRADING
-> **A chat that was already open keeps using the old version. Open a new chat in your project. First time: say "use context-keeper". Already set up: type continue.**
+> **A chat that was already open keeps using the old version. Open a new chat in your project. First time: say "use context-keeper". Already set up: paste the handover message if Claude gave you one; otherwise type continue.**
 
 **1. Download the skill.** On the [latest release](https://github.com/raihanulrahul/context-keeper/releases/latest) page, download `context-keeper-v1.1.1.zip`. Don't unzip it.
 - Mac with Safari: if you find a `context-keeper` folder in **Downloads** instead of the ZIP, right-click the folder, choose **Compress "context-keeper"**, and use the `context-keeper.zip` this makes.
@@ -91,13 +91,13 @@ The steps are the same in both.
 **3. Upload the ZIP.** Click **Plugins** in the left sidebar, click **Add** (top right), select **Upload plugin**, and choose the ZIP. It then appears under **Your plugins**.
 - Older layout: **Customize > Skills > + > + Create skill > Upload a skill**.
 
-**4. Start.** Click **Projects** in the sidebar, then **+ New Project** (or open one you have). Start a chat there and say "use context-keeper". In a brand-new, empty project Claude may also ask whether the chat is in a project; tap **I'm already in one**. Claude asks a few quick questions with buttons and creates your project notebook.
+**4. Start.** Click **Projects** in the sidebar, then **+ New Project** (or open one you have). Start a chat there and say "use context-keeper". In a brand-new, empty project Claude may also ask whether the chat is in a project; tap **I'm already in one**. Claude asks a few quick questions with buttons and creates your project notebook (if it can't tell what the project is, it asks; answer in a few words).
 
-**5. Next time.** In a new chat in that project, type **continue**. In a project with many files, always start with **continue**, or add the project-instructions line below.
+**5. Next time.** In a new chat in that project, paste the handover message if Claude gave you one; otherwise type **continue**. In a project with many files, always start that way, or add the project-instructions line below.
 
 > [!CAUTION]
 > ## START A NEW CHAT AFTER INSTALLING OR UPGRADING
-> **A chat that was already open keeps using the old version. Open a new chat in your project. First time: say "use context-keeper". Already set up: type continue.**
+> **A chat that was already open keeps using the old version. Open a new chat in your project. First time: say "use context-keeper". Already set up: paste the handover message if Claude gave you one; otherwise type continue.**
 
 **Upgrading from an older version:** download the new ZIP and upload it the same way (steps 1 and 3). When the app asks whether to replace the context-keeper you already have, confirm. Then start a new chat. If your organization installed it, ask your admin to update it.
 
@@ -162,7 +162,7 @@ Installed this way, it also works in the desktop app's **Code** tab, because bot
    ```
 5. Close the window, then follow **To use it in a project** under Way 2.
 
-**Using it in Claude Code:** Claude writes `PROJECT_CONTEXT.md` into your project folder itself, so there's nothing to download or upload. To pick up later, start a new session in the same folder and type **continue**. In a git repo, Claude asks once whether to keep the notebook in git (it then follows your code to other computers and cloud sessions, and shows in pull requests) or out of git (Claude then adds its name to the local file `.git/info/exclude`, so git ignores it). In a cloud session, say **I'm done** before you leave, or that session's notes are lost. If the notebook isn't kept in git, or its commit isn't pushed, Claude gives you the whole notebook as a message to paste into the next session; when it is pushed, merge the session's branch (or start the next session from it), then type **continue**. If a new session ever doesn't pick up, copy this line, paste it into Claude Code and press **Enter** (it's optional):
+**Using it in Claude Code:** Claude writes `PROJECT_CONTEXT.md` into your project folder itself, so there's nothing to download or upload. To pick up later, start a new session in the same folder and type **continue**. If the notebook isn't in the folder but sits on another git branch, Claude names the branch and asks whether to use it (in a cloud session it first fetches your own remote's branches). In a git repo, Claude asks once whether to keep the notebook in git (it then follows your code to other computers and cloud sessions, and shows in pull requests) or out of git (Claude then adds its name to the local file `.git/info/exclude`, so git ignores it). In a cloud session, say **I'm done** before you leave, or that session's notes are lost. If the notebook isn't kept in git, or its commit isn't pushed, Claude gives you the whole notebook as a message to paste into the next session; when it is pushed, merge the session's branch (or start the next session from it), then type **continue**. If a new session ever doesn't pick up, copy this line, paste it into Claude Code and press **Enter** (it's optional):
 
 ```
 Add this line to CLAUDE.md in this folder (make the file if it is missing): Use the context-keeper skill in every session.
@@ -181,7 +181,10 @@ If Claude Code asks permission to fetch `api.github.com`, that's the update chec
 
 ## Remove
 
-- **Stop using it in one project:** delete `PROJECT_CONTEXT.md` from the project's Files section (or your project folder). Download it first if you want to keep your notes. If you pasted the line into the project's instructions, open the project's instructions where you pasted it, delete the line and save.
+- **Stop using it in one project:** delete `PROJECT_CONTEXT.md` from the project's Files section (or your project folder). Download it first if you want to keep your notes. If you pasted the line into the project's instructions, open the project's instructions where you pasted it, delete the line and save. In Claude Code, if you added the line to `CLAUDE.md`, start Claude Code in your project folder (see **To use it in a project** above), copy this line, paste it into Claude Code and press **Enter**:
+  ```
+  Remove this line from CLAUDE.md in this folder: Use the context-keeper skill in every session.
+  ```
 - **Claude Code, Way 2:** open a new PowerShell or Terminal window (as in Way 2, step 1; don't type `claude` first), copy this line, paste it, and press **Enter**:
   ```
   claude plugin uninstall context-keeper@context-keeper

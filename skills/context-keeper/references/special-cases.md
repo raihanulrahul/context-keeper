@@ -13,7 +13,7 @@ Copies are the same notebook only if their Settings Name (or, without one, their
 
 ## File made or last saved by an older version (no Settings line)
 
-1. SKILL.md START step 3 covers the plan question and the Settings line: ask only the plan (outside Claude Code), as buttons, in the first reply, and never save the file without the Settings line.
+1. SKILL.md START step 3 covers the plan question and the Settings line: ask the plan (outside Claude Code) and, where START step 3 says so, the full-log question, as buttons, in the first reply, and never save the file without the Settings line.
 2. Treat "Live decisions" as Key decisions and keep any "Project-specific notes" section and any other section the template doesn't have.
 3. Read PROJECT_HISTORY.md only if it is attached or in the Files section. If it's in the Files section, carry still-open decisions and known issues into Where things stand in the first save that adds the Settings line (where you can't write the file, the file you give at this chat's DONE). Then, if you saved it yourself, ask the user to download PROJECT_HISTORY.md, keep it, and remove it from the Files section; if you gave a file to upload, "replace PROJECT_CONTEXT.md, then download PROJECT_HISTORY.md, keep it and delete it from the Files section" is one Next: step. With a full log on Max, Ultra or Enterprise, leave it there.
 4. Older versions counted Session as the chat that wrote the file; from now on it is the chat that picks it up (START step 6 gives this chat's number; saves during a chat carry "(open)").

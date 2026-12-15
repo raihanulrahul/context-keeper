@@ -6,7 +6,7 @@ context-keeper is plain instructions: `skills/context-keeper/SKILL.md` plus two 
 
 - It contains no scripts and runs no code.
 - Its only internet use of its own: where Claude has a web fetch tool, it reads the version number of this repo's latest release from the public GitHub API (`api.github.com/repos/raihanulrahul/context-keeper/releases/latest`), sending nothing about you or your project (GitHub sees only an ordinary web request, which in Claude Code comes from your own computer). It installs nothing. "Stop the update checks" turns this off.
-- It only asks Claude to read and write the project's own notebook files. Where the app allows it, it also asks Claude to search this project's past chats for the last handover, and to remove an extra copy of the notebook after you tap yes. In a git repo, only if you, or someone sharing the repo, chose "Keep it in git" (the choice is noted in the notebook), it also asks Claude to commit the notebook (and push it when your work is pushed); a notebook you already track is committed only along with your own commits. A notebook kept in git shows in pull requests. If you chose "Keep it out of git", it asks Claude to add the notebook's name to one extra local file, `.git/info/exclude`, which is never pushed. With a notebook kept in git, in a cloud session it also asks Claude to fetch your own remote's branches to find a newer copy.
+- It only asks Claude to read and write the project's own notebook files. Where the app allows it, it also asks Claude to search this project's past chats for the last handover, and to remove an extra copy of the notebook after you tap yes. In a git repo, only if you, or someone sharing the repo, chose "Keep it in git" (the choice is noted in the notebook), it also asks Claude to commit the notebook (and push it when your work is pushed); a notebook you already track is committed only along with your own commits (in a cloud session, also at wrap-up or when you say save, if your work is pushed). A notebook kept in git shows in pull requests. If you chose "Keep it out of git", it asks Claude to add the notebook's name to one extra local file, `.git/info/exclude`, which is never pushed. With a notebook kept in git, in a cloud session it also asks Claude to fetch your own remote's branches to find a newer copy. If a chat can't find the notebook in a git repo, it asks Claude to look for it on your other branches (in a cloud session, after fetching them from your own remote).
 
 The `benchmark/` folder holds Python scripts used to produce the comparison in `docs/benchmark.md`. They are not part of the skill, are not included in the release ZIP, and Claude never runs them.
 
@@ -21,7 +21,7 @@ These are instructions to a language model, not a technical guarantee. Don't put
 
 ## Checking what you install
 
-Before installing any skill, read its `SKILL.md`. This one is about 190 lines, plus two short reference files. If you downloaded the ZIP from somewhere other than this repository's Releases page, compare it with the files here.
+Before installing any skill, read its `SKILL.md`. This one is about 200 lines, plus two short reference files. If you downloaded the ZIP from somewhere other than this repository's Releases page, compare it with the files here.
 
 ## Reporting a problem
 
