@@ -14,7 +14,7 @@ You may find copies in the Project and a folder, or under a subfolder such as cl
 
 1. SKILL.md START step 2 covers the plan question and the Settings line: ask only the plan, as buttons, in the first reply, and never save the file without the Settings line.
 2. Treat "Live decisions" as Key decisions and keep any "Project-specific notes" section.
-3. Read PROJECT_HISTORY.md only if it is attached or in the Files section. If it's in the Files section, carry still-open decisions and known issues into Where things stand and save now (a milestone). If you saved it yourself, ask the user to remove PROJECT_HISTORY.md from the Files section; if you gave a file to upload, "replace PROJECT_CONTEXT.md, then delete PROJECT_HISTORY.md" is one Next: step.
+3. Read PROJECT_HISTORY.md only if it is attached or in the Files section. If it's in the Files section, carry still-open decisions and known issues into Where things stand and save them in the same save as the plan answer (where you can't write the file, the file you give at this chat's DONE). If you saved it yourself, ask the user to remove PROJECT_HISTORY.md from the Files section; if you gave a file to upload, "replace PROJECT_CONTEXT.md, then delete PROJECT_HISTORY.md" is one Next: step.
 4. Older versions counted Session as the chat that wrote the file; from now on it is the chat that picks it up (START step 2 gives this chat's number).
 
 ## IMPORT (moving an existing chat into a project)

@@ -13,7 +13,10 @@ All notable changes to context-keeper are listed here. The format follows
 - Past the hand-over point, only the size-watch buttons show; never two sets for one question. "New chat" and "Do it here" now both lead to a clear next step.
 - The Next: line comes just before the buttons, so the buttons stay the last thing in the reply.
 - The session number stays the same for the whole chat, even after a mid-chat save.
-- A size-based handover never happens in a chat's very first reply.
+- Claude never hands over in its reply to a chat's first message, even after a long build in that reply; it gives a heads-up and hands over after the next finished task.
+- Setup saves the notebook once, as Version 1, Session 1; saves during a chat keep that chat's session number.
+- The notebook is always the PROJECT_CONTEXT.md file, never a memory note.
+- The skill's description now starts with when to load it and "never guess the plan", so short skill lists still show it.
 
 ## [1.1.0] - 2026-12-14
 

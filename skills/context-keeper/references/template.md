@@ -4,7 +4,7 @@ Fill it from what the chat shows; write "not known yet" for the rest and fill it
 
 ```markdown
 # PROJECT_CONTEXT.md
-Version: <times saved> | Session: <number of the chat that picks this file up> | Saved: <date>
+Version: <1 at setup, then +1 at each later save> | Session: <this chat's number (1 at setup); only DONE writes the next chat's number> | Saved: <date>
 Settings: Name <short project name> | Plan <plan> | Master copy <PROJECT_CONTEXT.md in this Project / full folder path / downloaded file> | History <key decisions only / full log> | Size watch <on / off>
 Kept by the context-keeper skill. In a new chat in this project, type continue.
 
