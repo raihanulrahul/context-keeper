@@ -6,7 +6,7 @@ context-keeper is plain instructions: `skills/context-keeper/SKILL.md` plus two 
 
 - It contains no scripts and runs no code.
 - Its only internet use: where Claude has a web fetch tool, it reads the version number of this repo's latest release from the public GitHub API (`api.github.com/repos/raihanulrahul/context-keeper/releases/latest`), sending nothing about you or your project (GitHub sees only an ordinary web request, which in Claude Code comes from your own computer). It installs nothing. "Stop the update checks" turns this off.
-- It only asks Claude to read and write the project's own notebook files.
+- It only asks Claude to read and write the project's own notebook files. In a git repo, only if you tap "Keep it in git", it also asks Claude to commit the notebook (and push it when your work is pushed); a notebook you already track is committed only along with your own commits.
 
 The `benchmark/` folder holds Python scripts used to produce the comparison in `docs/benchmark.md`. They are not part of the skill, are not included in the release ZIP, and Claude never runs them.
 

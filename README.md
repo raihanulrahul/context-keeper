@@ -159,7 +159,7 @@ Installed this way, it also works in the desktop app's **Code** tab, because bot
    ```
 5. Close the window, then follow **To use it in a project** under Way 2.
 
-**Using it in Claude Code:** Claude writes `PROJECT_CONTEXT.md` into your project folder itself, so there's nothing to download or upload. To pick up later, start a new session in the same folder and type **continue**. If Claude Code asks permission to fetch `api.github.com`, that's the update check; allowing it is optional.
+**Using it in Claude Code:** Claude writes `PROJECT_CONTEXT.md` into your project folder itself, so there's nothing to download or upload. To pick up later, start a new session in the same folder and type **continue**. In a git repo, Claude asks once whether to keep the notebook in git (it then follows your code to other computers and cloud sessions) or out of git. In a cloud session where the notebook isn't kept in git, it gives you the whole notebook as a message to paste into the next session. If Claude Code asks permission to fetch `api.github.com`, that's the update check; allowing it is optional.
 
 **Upgrading in Claude Code:**
 - **Way 1:** upload the new ZIP under **Plugins** (see "Upgrading from an older version" above), then start a new session. If Claude's update message names a plugin command, ignore it.
