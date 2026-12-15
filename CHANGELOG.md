@@ -25,7 +25,7 @@ All notable changes to context-keeper are listed here. The format follows
 - "show me the notebook" / "is it saved?" shows the last saved text and what is still waiting, without saving.
 - "Just for this chat" or "for today" turns the size messages off for one chat only; "turn everything off" goes quiet and names the two switches.
 - "Don't change the notebook" gets buttons "Stop updating it in this chat" / "Keep updating"; "no buttons" or "no Next: lines" is kept as a rule.
-- To stop for good in a project: delete PROJECT_CONTEXT.md from the Files section or folder, downloading it first to keep the notes.
+- To stop for good in a project: delete PROJECT_CONTEXT.md from the Files section or folder, downloading it first to keep the notes; to start again later, upload it back and type continue. Saying "use context-keeper again" with no notebook asks for the kept file before setting up a new one.
 - A hand-over size you give ("hand over at about 50,000") is kept as a rule and replaces the plan's mark.
 - Merging two projects' notebooks when you ask for it; a second, separate project gets its own notebook and steps.
 - A link you listed in the Work files table may be opened when the task needs it.
@@ -172,9 +172,17 @@ All notable changes to context-keeper are listed here. The format follows
 - If you can't download or upload and keep the notebook as a downloaded file, the wrap-up no longer says "in this project".
 - README: how to bring a notebook from a Claude Project into Claude Code, also in a cloud session (type continue and tap "Paste the notebook's text").
 - Where Claude can't save the notebook itself, a handover lists every change since the newest notebook copy the chat actually read, so a file an earlier chat gave but nobody uploaded no longer hides that chat's changes.
-- A notebook moved from a Claude Project into a computer folder: if you delete the Project's copy, Claude says to start later chats in that Project by pasting a handover from the folder, not by typing continue. Moved back with "I work here now": Claude says once that the folder's copy now falls behind (delete it there, or save each new file over it). A cloud session started from a pasted notebook whose master is elsewhere gives the whole notebook as a message for that place at wrap-up, even when its commit is pushed.
-- The file given for a computer folder is compared with the highest Version the chat read or gave, so a copy the chat itself saved there doesn't send you on a detour; it says to replace the Files copy only if the project's Files section holds one. A notebook pasted into Claude Code on your computer from elsewhere is saved into the folder, which becomes the master.
+- A notebook moved from a Claude Project into a computer folder: if you delete the Project's copy, Claude says to start later chats in that Project by pasting a handover from the folder, not by typing continue. Moved back with "I work here now": Claude says once that the folder's copy now falls behind (if it shows a higher Version, paste its text first; then delete it there, or save each new file over it). A cloud session started from a pasted notebook whose master is elsewhere gives the whole notebook as a message for that place at wrap-up, even when its commit is pushed.
+- The file given for a computer folder is compared with the highest Version the chat read or gave, so a copy the chat itself saved there doesn't send you on a detour; it says to replace the Files copy only if the project's Files section holds one. A notebook pasted from elsewhere into Claude Code on your computer, or into a chat working in a folder you picked with no Claude Project, is saved into the folder, which becomes the master.
 - After "stop using context-keeper", a plain "save" or a goodbye that would wrap up also turns it back on.
+- After "Stop updating it in this chat", a plain "save" or a goodbye that would wrap up also saves nothing and asks "Update it now" / "Leave it".
+- Saying the chat is too long or keeps hitting the limit as a new chat's first message gets the one line on why, with no "Save and start a new chat" button, since there is nothing to save yet.
+- A handover pasted as a chat's first message that is older than the notebook no longer skips the question about a last chat that may have ended without a handover.
+- Downloaded notebook: the keep-this-file step says your computer may name it PROJECT_CONTEXT (1), to attach the newest one and delete older downloads. If the latest notebook asked for at the start never comes, the file given at wrap-up says once that it may miss what only the newer one held.
+- Claude Code with the notebook kept in git: a clone on another computer counts as the same place, so switching computers no longer rewrites the notebook's place line.
+- Cloud sessions: a notebook that arrives by git and names a Claude Project keeps that place too, and each wrap-up also gives the whole notebook as a message to paste into that Project.
+- Cloud sessions: a pasted handover that lists only changes asks you to paste the notebook's text, not to put the file in a folder.
+- README: in a cloud session the Claude Project stays the notebook's home, and each wrap-up gives a message to paste into a new chat there.
 
 ## [1.1.0] - 2026-12-14
 
