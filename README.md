@@ -23,6 +23,8 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 
 Optional: copy the chat name Claude suggests (`Bakery plan-2`) and rename the new chat with it.
 
+**Where is the project's Files section?** Open your project from **Projects** in the sidebar. The project's page lists the files you added to it; that list is what this README calls the Files section. Claude keeps `PROJECT_CONTEXT.md` there.
+
 ## Features
 
 ### Short chats without losing your place
@@ -175,7 +177,24 @@ Installed this way, it also works in the desktop app's **Code** tab, because bot
    ```
 5. Close the window, then follow **To use it in a project** under Way 2.
 
-**Using it in Claude Code:** Claude writes `PROJECT_CONTEXT.md` into your project folder itself, so there's nothing to download or upload. To pick up later, start a new session in the same folder and type **continue**. To bring a notebook from a Claude Project, download `PROJECT_CONTEXT.md` from the project's Files section, put it in this folder, then type **continue** (in a cloud session, where you can't add a file: type **continue**, tap **Paste the notebook's text**, then paste the file's text). If you moved the notebook here from a Claude Project, Claude says once that the Project's copy now falls behind: replace it there with this folder's file, or delete it there (then start any later chat in that Project by pasting a handover from this folder, not by typing continue). In a cloud session the Project stays the notebook's home: each wrap-up also gives you a message to paste into a new chat in that Project. If the notebook isn't in the folder but sits on another git branch, Claude names the branch and asks whether to use it (in a cloud session it first fetches your own remote's branches). In a git repo, Claude asks once whether to keep the notebook in git (it then follows your code to other computers and cloud sessions, and shows in pull requests) or out of git (Claude then adds its name to the local file `.git/info/exclude`, so git ignores it). In a cloud session, say **I'm done** before you leave, or that session's notes are lost. If the notebook isn't kept in git, or its commit isn't pushed, Claude gives you the whole notebook as a message to paste into the next session; when it is pushed, merge the session's branch (or start the next session from it), then type **continue**. If a new session ever doesn't pick up, copy this line, paste it into Claude Code and press **Enter** (it's optional):
+**Using it in Claude Code:**
+
+1. Open a terminal in your project folder (see **To use it in a project** above), type `claude` and press **Enter**.
+2. Say "use context-keeper" the first time. Claude writes `PROJECT_CONTEXT.md` into your project folder itself, so there's nothing to download or upload.
+3. Before you stop, say **I'm done**. Next time, start a new session in the same folder and type **continue**.
+
+<details>
+<summary><b>Advanced: moving a notebook, git and cloud sessions</b></summary>
+
+- **Bring a notebook from a Claude Project:** download `PROJECT_CONTEXT.md` from the project's Files section, put it in this folder, then type **continue**. In a cloud session, where you can't add a file, type **continue**, tap **Paste the notebook's text**, then paste the file's text.
+- **After moving it:** Claude says once that the Project's copy now falls behind. Replace it there with this folder's file, or delete it there. If you delete it, start any later chat in that Project by pasting a handover from this folder, not by typing continue.
+- **Cloud sessions:** the Project stays the notebook's home, and each wrap-up also gives you a message to paste into a new chat in that Project. Say **I'm done** before you leave, or that session's notes are lost.
+- **Git:** in a git repo, Claude asks once whether to keep the notebook in git (it then follows your code to other computers and cloud sessions, and shows in pull requests) or out of git (Claude then adds its name to the local file `.git/info/exclude`, so git ignores it). If the notebook isn't in the folder but sits on another git branch, Claude names the branch and asks whether to use it (in a cloud session it first fetches your own remote's branches).
+- **Not pushed yet:** if the notebook isn't kept in git, or its commit isn't pushed, Claude gives you the whole notebook as a message to paste into the next session. When it is pushed, merge the session's branch (or start the next session from it), then type **continue**.
+
+</details>
+
+If a new session ever doesn't pick up, copy this line, paste it into Claude Code and press **Enter** (it's optional):
 
 ```
 Add this line to CLAUDE.md in this folder (make the file if it is missing): Use the context-keeper skill in every session.
@@ -198,6 +217,7 @@ If Claude Code asks permission to fetch `api.github.com`, that's the update chec
   ```
   Remove this line from CLAUDE.md in this folder: Use the context-keeper skill in every session.
   ```
+- **claude.ai and the desktop app:** open [your skills](https://claude.ai/customize/skills/yours) (**Customize > Skills**), click **context-keeper**, click the **...** button next to the switch at the top right, choose **Delete**, then click **Delete** again to confirm. To turn it off without deleting it, use that switch instead. If it shows under **Plugins** instead, open the **...** menu next to it there.
 - **Claude Code, Way 2:** open a new PowerShell or Terminal window (as in Way 2, step 1; don't type `claude` first), copy this line, paste it, and press **Enter**:
   ```
   claude plugin uninstall context-keeper@context-keeper
@@ -221,7 +241,7 @@ Example files: [examples/PROJECT_CONTEXT.md](examples/PROJECT_CONTEXT.md) and [e
 
 I compared context-keeper with [Planning with Files](https://github.com/OthmanAdi/planning-with-files), a popular and well-made skill for coding agents, in a simulated test of 12 claude.ai project chats over three tasks. In that setting context-keeper used about 23% fewer skill-related tokens and needed no steps for the user to remember. Planning with Files is the stronger choice in Claude Code, Cursor and similar tools, where its hooks run and it needs no user actions at all.
 
-The method, the full numbers and the limits of the test are in [docs/benchmark.md](docs/benchmark.md). It is a simulation, not a measurement of real chats, and it was run on the build just before version 1.0.0. Version 1.1.x has not been re-benchmarked.
+The method, the full numbers and the limits of the test are in [docs/benchmark.md](docs/benchmark.md). It is a simulation, not a measurement of real chats, and it was run on the build just before version 1.0.0. Versions 1.1.x and 1.2.0 have not been re-benchmarked.
 
 ## Files in this repository
 
