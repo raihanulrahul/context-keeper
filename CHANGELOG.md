@@ -45,6 +45,10 @@ All notable changes to context-keeper are listed here. The format follows
 - After you choose "Do it here", a long task is no longer cut short at the 1.5x checkpoint.
 - Phone-only users: say once that you can't upload files, and every wrap-up gives the full notebook as a message to paste.
 - Asking Claude to restyle the notebook keeps the lines and headings the next chat relies on.
+- Typing "continue" later in a chat does one task, not every next step at once; when the skill loads mid-chat, it runs the start checks first.
+- "Move this chat into a project" works from a plain chat with no notebook yet, and loads the skill by itself.
+- A chat started by pasting a handover now reminds you once to say "I'm done" before leaving, so its work isn't lost.
+- Claude Code in a git repo: Claude never commits, stashes or reverts the notebook unless you ask, and restores its newer text if a checkout rolls it back.
 
 ## [1.1.0] - 2026-12-14
 
