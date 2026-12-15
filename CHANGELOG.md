@@ -136,19 +136,25 @@ All notable changes to context-keeper are listed here. The format follows
 - On Free, about 6,000 tokens past the hand-over point, the "New chat" / "Do it here" question adds one line that the chat may soon hit the limit.
 - A wrap-up that gives only a handover message says to paste it, and that typing only continue would miss that chat's changes.
 - Asking only what the skill is gets a two or three line answer and buttons "Set it up" / "Not now".
-- A first message that is only the suggested chat name counts as "continue"; Claude adds that it was the chat's name and to paste the CONTINUE message if you have one.
-- Claude Code in a git repo: a notebook that sits only on another branch is found; Claude names the branch and asks "Use that branch's notebook" / "Set up a new one here". Outside a git repo, parent folders are searched only below your home folder, and Claude asks "Use it" / "Not this project" before using a copy found there.
+- A first message that is only the suggested chat name counts as "continue", and Claude says it was the chat's name. Where Claude can't save the notebook itself and no handover message was pasted, it does no step yet and asks with buttons "I'll paste the CONTINUE message" / "There is none, carry on".
+- Claude Code in a git repo: a notebook that sits only on another branch is found, also when you ask to set up context-keeper or start with a task; Claude names the branch (the copy with the highest Version) and asks "Use that branch's notebook" / "Set up a new one here", and says once that the branch's work isn't in your folder until that branch is merged. Outside a git repo, parent folders are searched only below your home folder, and Claude asks "Use it" / "Not this project" once before using a copy found there.
 - No project (a downloaded notebook): a changed work file's next step says to keep it and attach it to the new chat, not to upload it to a Files section.
 - Setup in an empty chat with nothing to name the project from asks what the project is before saving.
 - "continue" after a wrap-up where you said you'd come back to the same chat just does the next step.
 - With a "no Next: lines" rule, a step you must do by hand is still said, as a plain sentence.
 - An update check that is denied with no one there to answer is treated as a failed check; the setting stays as it is.
 - Shared projects: when the notebook may be behind, Claude says the last chat may be a teammate's and to ask whoever worked last for their handover.
-- After "stop using context-keeper", it comes back with "use context-keeper again", "I'm done", "where are we?", UPDATED or IMPORT; a plain "continue" mid-chat doesn't bring it back.
+- After "stop using context-keeper", it comes back with "use context-keeper again", "I'm done", "where are we?", UPDATED or IMPORT; a plain "continue" mid-chat doesn't bring it back. After the buttons "No notebook, just help me" or "Stop updating it in this chat", only "use context-keeper again" (or a notebook that appears) brings it back; after "Stop updating it in this chat", "I'm done" saves nothing and asks "Update it now" / "Leave it".
 - The "say I'm done before you leave" reminder is also given while saves are held (no notebook file yet, a read-only folder).
-- On Free, the size marks count from the chat's size when the skill loaded, also when it loads mid-chat; a long single task is checked at that starting size plus one and a half times the plan's mark.
+- On Free, the size marks count from the chat's size when the skill loaded, also when it loads mid-chat (if the chat is then already past the plan's hand-over point, the plan's own marks are kept); a long single task is checked at that starting size plus one and a half times the plan's mark. A hand-over size you give is counted as you say it and never moved.
 - A notebook from an older version that mentions a history file: the first chat also asks whether to keep a full log.
 - Every handover given on a mid-chat "save" carries the next session number.
+- A whole-notebook handover from a computer folder or a cloud session, pasted into a chat with no project: Claude no longer asks for the file or names a Files section; the wrap-up gives the whole notebook as a message to paste into a new session in that folder.
+- A hand-written PROJECT_CONTEXT.md you chose to leave alone: Claude says once that renaming it stops the question.
+- A plain "save" that gives a handover message ends with "Keep the message above in case this chat ends, and carry on here."
+- Cloud sessions: work done after a wrap-up gets one reminder to say "I'm done" again before leaving.
+- When you can't upload, the wrap-up and "where are we?" no longer name an upload step for changed work files.
+- Shared projects: a handover pasted over a teammate's notebook keeps both people's notes; if you can't upload, Claude says once that teammates won't see the notes until the file is uploaded.
 - Long rules in the skill (buttons, the missing-notebook steps, damaged or hand-written files, the handover message) are split into short points.
 
 ## [1.1.0] - 2026-12-14
