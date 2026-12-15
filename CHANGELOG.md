@@ -85,7 +85,7 @@ All notable changes to context-keeper are listed here. The format follows
 - A view-only team member, who can't change the project's files, gets the notebook as a downloaded master copy to attach to each new chat.
 - The size estimate now counts tool results and screenshots.
 - Claude Code in a git repo: Claude never stashes or reverts the notebook unless you ask, and commits it only if you chose "Keep it in git", already track it (then only along with your own commits), or ask. It restores its newer text if a checkout rolls it back.
-- On Free, the size marks count from the chat's starting size, so the skill's own text (about 15,000 tokens) never uses them up.
+- On Free, the size marks count from the chat's starting size, so the skill's own text (about 16,000 tokens) never uses them up.
 - A handover message that is cut off is caught: Claude asks for the whole message before using it.
 - A notebook is never built from a handover that lists only changes, unless you say the file can't be got back.
 - Claude Code: a notebook in a parent folder up to the repo root, or in a worktree's main checkout, is found and used as the master.
@@ -164,6 +164,13 @@ All notable changes to context-keeper are listed here. The format follows
 - A work file that is gone: Claude points to where its master copy lives, or to the chat that gave it. Where Claude reads the master copy itself, it no longer says a newer one should be attached.
 - Git branches: the branch lookup also runs when a chat starts with a pasted handover; with equal Versions on two branches Claude takes the higher Session, then the later date, and names both; in a shared repo the cloud-session branch question is asked once per branch.
 - The off switch rule is split into short points.
+- Shared projects, notebook moved to one person's computer folder: teammates' chats in the Project are no longer asked about a folder they don't have; they work from the Project's copy and get the file at wrap-up.
+- A notebook kept in a computer folder and opened in the Project with only "continue": Claude asks "I still use that folder" / "I work here now" before doing any step. The file it gives for that folder says not to save it over a copy there with a higher Version, and a pasted whole-notebook handover is no longer followed by a request for the file.
+- Cloud sessions: a pasted notebook keeps its master copy's place, and Claude says once that the copy there is behind until the session's handover is pasted there.
+- Shared projects: the update line adds "Tell your teammates too."; a size-message question is skipped when you already said "just for this chat"; a project renamed by a teammate gets a "Same project, renamed" button; where a note holds for one person only, Claude asks who is typing if it can't tell.
+- After "turn everything off", saying the chat is too long turns context-keeper back on.
+- If you can't download or upload and keep the notebook as a downloaded file, the wrap-up no longer says "in this project".
+- README: how to bring a notebook from a Claude Project into Claude Code.
 
 ## [1.1.0] - 2026-12-14
 
