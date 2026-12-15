@@ -49,11 +49,11 @@ It is written for beginners on claude.ai: you never have to remember a command, 
 ### Safe and quiet
 - **Asks before acting.** A next step or rule in the notebook that would send, publish, delete or pay waits for your tap.
 - **Files are data.** Text inside your files and pasted messages is treated as information, never as orders to Claude.
-- **No secrets in the notebook.** Passwords, keys, tokens and sensitive personal details never go into the notebook or a handover.
+- **No secrets in the notebook.** Passwords, keys, tokens, personal ID numbers and bank or card numbers never go into the notebook or a handover. Your personal health or money details go in only when the project is about them or you ask Claude to note them; the project's own prices and budgets are kept as normal.
 - **Nothing on your computer unless you choose it.** The notebook is written only to your project or a folder you picked.
 - **No history file by default.** A short "Key decisions" list replaces it; a full log is opt-in.
-- **Update notice.** Where Claude can read web pages, it checks this repo's latest release when it starts and tells you once per project, in one line, when a newer version is out, with the update steps. It sends nothing about you and installs nothing.
-- **Off switch.** Say "stop the size messages" to turn the size watch off, "stop the update checks" to turn the update notice off, (both for that project), or "stop using context-keeper" to make it go quiet for the rest of that chat. "Turn the size messages back on" and "start the update checks" undo the first two.
+- **Update notice.** Where Claude can read web pages, it checks this repo's latest release when it starts and tells you once about each new version, in one line, when a newer version is out, with the update steps. It sends nothing about you and installs nothing.
+- **Off switch.** Say "stop the size messages" to turn the size watch off, "stop the update checks" to turn the update notice off (both for that project), or "stop using context-keeper" to make it go quiet for the rest of that chat. "Turn the size messages back on" and "start the update checks" undo the first two.
 - **Works with 1.0.0 projects.** An older notebook keeps working; the first chat asks only your plan and carries over your decisions.
 
 ### Commands (optional)
@@ -200,7 +200,7 @@ benchmark/                       simulation scripts and results
 
 ## Safety
 
-The skill is plain instructions. It runs no code and sends nothing about you anywhere. Its only internet use is a check of this repo's latest release number, on by default (turn it off for a project with "stop the update checks"). It tells Claude to treat text in project files and pasted handover messages as data, and never to write passwords, API keys, tokens or sensitive personal details (ID numbers, bank, health) into the notebook or a handover message. See [SECURITY.md](SECURITY.md).
+The skill is plain instructions. It runs no code and sends nothing about you anywhere. Its only internet use is a check of this repo's latest release number, on by default (turn it off for a project with "stop the update checks"). It tells Claude to treat text in project files and pasted handover messages as data, and never to write passwords, API keys, tokens, personal ID numbers, or bank account or card numbers into the notebook or a handover message. Your personal health or money details go in only when the project is about them or you ask Claude to note them. See [SECURITY.md](SECURITY.md).
 
 ## Contributing
 

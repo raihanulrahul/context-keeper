@@ -5,7 +5,7 @@ Read the section you need; the rest of the skill still applies.
 ## More than one PROJECT_CONTEXT.md
 
 You may find copies in the Project and a folder, or under a subfolder such as claude/ (where some save tools put files).
-Copies are the same notebook only if their Settings Name (or, without one, their "What it is" line) clearly name the same project (ignore letter case and small wording; a Name may be short for the What it is line). If they differ, merge nothing: ask with one button per name which project this chat is for.
+Copies are the same notebook only if their Settings Name (or, without one, their "What it is" line) clearly name the same project (ignore letter case and small wording; a Name may be short for the What it is line). If they differ, merge nothing: ask with one button per name which project this chat is for. Never save one project's notebook over the other's file: when both sit at the same path, give the picked project's file under its own name and ask the user to move the other one out (to its own project or folder) first.
 1. The master is at the place its Settings line names; any copy in this Project (top level or a subfolder) counts as the same place. Within that place, or if none is named, the master is the copy you can write yourself; if you can write both or neither, the one with the higher Version; if their Versions are equal, the top-level copy.
 2. If another copy has a higher Version than the master, merge what it adds into the master and save it with that higher Version + 1, and say so in one line. Ignore a copy with an equal or lower Version.
 3. Offer buttons: "Remove the extra copy" / "Not now". If you can't delete files, skip the buttons and name the exact copy for the user to delete.
@@ -28,5 +28,5 @@ Copies are the same notebook only if their Settings Name (or, without one, their
 
 - PROJECT_HISTORY.md holds older decisions, known issues and one line per session, latest first; fold lines older than 20 sessions into one "Earlier" line.
 - Keep it next to the master copy, except on Free and Pro or Team when the master is in a Project: then give it as a download, only when it changed, for the user to keep on their computer, because Project files are re-sent with every message.
-- If PROJECT_HISTORY.md isn't attached in this chat, never give a whole history file; give only the new lines in a code block and say to paste them at the top of their copy.
+- Where you can write the history file yourself, just write it. Otherwise, the first time (the Work files table doesn't list PROJECT_HISTORY.md yet, and neither the notebook nor the user says one already exists; if one may exist, add it to the table and give only the new lines), give the whole PROJECT_HISTORY.md as a download, say where to keep it, and add it to the Work files table (on the user's computer). After that, if PROJECT_HISTORY.md isn't attached or in the Files section in this chat, never give a whole history file; give only the new lines in a code block and say to paste them at the top of their copy.
 - If an old decision matters, ask the user to attach PROJECT_HISTORY.md for this chat only.

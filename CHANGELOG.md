@@ -12,7 +12,9 @@ All notable changes to context-keeper are listed here. The format follows
 - Handover messages now carry a `Project:` line; if it doesn't match the notebook's name, Claude asks which project the chat is for instead of merging.
 - "Stop the update checks" / "start the update checks", "turn the size messages back on", and "use context-keeper again" to undo "stop using context-keeper".
 - A damaged notebook (empty, cut off, no Version line) is never saved over; Claude offers to rebuild it or take a good copy. A deleted notebook can be recovered from the last chat.
-- Notebooks named with different letter case, " (1)" or ".txt" are recognised.
+- Any file whose first line is `# PROJECT_CONTEXT.md` is recognised as the notebook, even if renamed, and saved back under the exact name.
+- On a phone or anywhere you can't download or upload, the handover message carries the whole notebook instead.
+- Anything you ask Claude to remember about the project is saved right away where Claude can save.
 - A "not sure" answer to the plan question sticks, so you aren't asked again every chat.
 - Where Claude can't save the notebook itself, setup tells you to say "I'm done" before leaving a chat.
 
@@ -29,6 +31,20 @@ All notable changes to context-keeper are listed here. The format follows
 - Setup saves the notebook once, as Version 1, Session 1; saves during a chat keep that chat's session number, marked "(open)" until the chat hands over.
 - The notebook is always the PROJECT_CONTEXT.md file, never a memory note.
 - The skill's description now starts with when to load it and "never guess the plan", so short skill lists still show it.
+- Shared projects: once you say other people also work in the project, every wrap-up that saves something gives the file, so nobody works from an old copy.
+- A notebook kept in a Claude Code folder and opened on claude.ai: Claude asks once whether you still use that folder ("I still use that folder" / "I work here now"); if you do, it gives a handover message to paste into that folder and never an older file to save over the folder's newer one.
+- Renaming the project: the handover message carries the old name too, so the next chat doesn't mistake it for a different project.
+- Things you ask Claude to remember, forget or drop are kept even if you wrap up without other work.
+- Two projects' notebooks in one place: Claude never saves one over the other.
+- Pasting several large documents in one chat (chapters, tables) no longer keeps pushing the hand-over point away; the marks move once per chat at most, and never after the heads-up.
+- The full log (PROJECT_HISTORY.md) is now given as a whole file the first time, so it can actually start on Free and Pro or Team.
+- An older handover pasted by mistake: Claude asks before adding back rules or decisions the notebook no longer has.
+- A PROJECT_CONTEXT.md you wrote by hand before installing is no longer called damaged: Claude offers to use it as the notebook (keeping every note) or leave it alone.
+- Personal projects (fitness, budgeting): your own health or money details are kept when the project is about them or you ask; the project's prices and budgets are kept as normal; passwords, keys, personal ID numbers and bank or card numbers still never are.
+- "Move it to a project" now says to move this chat rather than start a new one, so the work so far comes along.
+- After you choose "Do it here", a long task is no longer cut short at the 1.5x checkpoint.
+- Phone-only users: say once that you can't upload files, and every wrap-up gives the full notebook as a message to paste.
+- Asking Claude to restyle the notebook keeps the lines and headings the next chat relies on.
 
 ## [1.1.0] - 2026-12-14
 
